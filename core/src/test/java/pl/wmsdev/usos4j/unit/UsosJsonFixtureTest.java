@@ -3,10 +3,12 @@ package pl.wmsdev.usos4j.unit;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
+import pl.wmsdev.usos4j.model.common.FieldSelector;
 import pl.wmsdev.usos4j.model.common.UsosLocalizedString;
 import pl.wmsdev.usos4j.model.exceptions.Usos4jException;
 import pl.wmsdev.usos4j.model.grades.UsosGradesCourseEdition;
 import pl.wmsdev.usos4j.model.news.UsosNewsSearch;
+import pl.wmsdev.usos4j.model.progs.UsosStage;
 import pl.wmsdev.usos4j.model.terms.UsosTerm;
 import pl.wmsdev.usos4j.model.theses.UsosThesesSearch;
 import pl.wmsdev.usos4j.model.timetable.UsosTimeTableActivity;
@@ -25,6 +27,7 @@ import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -89,6 +92,16 @@ class UsosJsonFixtureTest {
                 new TypeReference<List<UsosLocalizedString>>() {
                 });
         assertEquals(List.of(new UsosLocalizedString("a", "b"), new UsosLocalizedString("c", "c")), strings);
+    }
+
+    @Test
+    void readsStudentStagesWithoutAskingStageEndpointForTheirFields() {
+        var stage = UsosDeserializationUtils.deserialize("""
+                {"id": "1", "code": "S1-1", "description": {"pl": "a", "en": "b"}}""", UsosStage.class);
+        assertEquals("S1-1", stage.code());
+        assertEquals("b", stage.description().en());
+        assertEquals(Set.of("id", "name"),
+                Set.of(FieldSelector.fromRequest(UsosStage.class).getSelectedFields().split("\\|")));
     }
 
     @Test
