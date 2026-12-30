@@ -8,12 +8,12 @@ public class UsosGroupsParamsHelper {
     private final Set<String> groups = new HashSet<>();
 
     public UsosGroupsParamsHelper addGroup(Integer courseUnitId, Integer groupNumber) {
-        groups.add(courseUnitId + "," + groupNumber);
+        groups.add("(" + courseUnitId + "," + groupNumber + ")");
         return this;
     }
 
     public UsosGroupsParams build() {
-        String groupIds = "(" + String.join("|", groups) + ")";
+        String groupIds = String.join("|", groups);
         return UsosGroupsParams.builder(groupIds).build();
     }
 
