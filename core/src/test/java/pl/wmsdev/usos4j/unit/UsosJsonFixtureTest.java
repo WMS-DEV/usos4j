@@ -11,6 +11,7 @@ import pl.wmsdev.usos4j.model.news.UsosNewsSearch;
 import pl.wmsdev.usos4j.model.phones.UsosPhonesPhoneType;
 import pl.wmsdev.usos4j.model.progs.UsosStage;
 import pl.wmsdev.usos4j.model.terms.UsosTerm;
+import pl.wmsdev.usos4j.model.registrations.UsosRanking;
 import pl.wmsdev.usos4j.model.theses.UsosThesesSearch;
 import pl.wmsdev.usos4j.model.timetable.UsosTimeTableActivity;
 import pl.wmsdev.usos4j.model.timetable.UsosTimeTableClassGroupActivity;
@@ -83,6 +84,12 @@ class UsosJsonFixtureTest {
         var article = search.items().get(0);
         assertEquals("2", article.category().id());
         assertEquals("3", article.faculty().id());
+    }
+
+    @Test
+    void readsRankingSummaryFlag() {
+        assertTrue(UsosDeserializationUtils.deserialize("{\"is_summary\": \"T\"}", UsosRanking.class).isSummary());
+        assertFalse(UsosDeserializationUtils.deserialize("{\"is_summary\": \"N\"}", UsosRanking.class).isSummary());
     }
 
     @Test
