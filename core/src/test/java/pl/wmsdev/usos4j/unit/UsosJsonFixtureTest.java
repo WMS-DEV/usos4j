@@ -3,6 +3,7 @@ package pl.wmsdev.usos4j.unit;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
+import pl.wmsdev.usos4j.model.common.UsosLocalizedString;
 import pl.wmsdev.usos4j.model.exceptions.Usos4jException;
 import pl.wmsdev.usos4j.model.grades.UsosGradesCourseEdition;
 import pl.wmsdev.usos4j.model.terms.UsosTerm;
@@ -61,6 +62,14 @@ class UsosJsonFixtureTest {
         assertEquals("Main building", supervisors.get(0).room().buildingName().en());
         assertNull(supervisors.get(1).room());
         assertFalse(search.nextPage());
+    }
+
+    @Test
+    void readsLocalizedStringFromObjectOrPlainString() {
+        var strings = UsosDeserializationUtils.deserialize("[{\"pl\": \"a\", \"en\": \"b\"}, \"c\"]",
+                new TypeReference<List<UsosLocalizedString>>() {
+                });
+        assertEquals(List.of(new UsosLocalizedString("a", "b"), new UsosLocalizedString("c", "c")), strings);
     }
 
     @Test
