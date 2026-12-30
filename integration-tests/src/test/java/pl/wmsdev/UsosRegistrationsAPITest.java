@@ -16,6 +16,7 @@ public class UsosRegistrationsAPITest extends UsosAPIBaseTest{
         ));
     }
 
+    @Disabled("test data is specific to PWr, it does not exist on other installations")
     @Test
     void ranking() {
         log(userApi.registrations().ranking(UsosRankingParams.builder("1").build()));
@@ -48,6 +49,7 @@ public class UsosRegistrationsAPITest extends UsosAPIBaseTest{
         log(userApi.registrations().registration(UsosRegistrationParams.builder("W04-IST-SI-1-23/24Z").build()));
     }
 
+    @Disabled("test data is specific to PWr, it does not exist on other installations")
     @Test
     void registrationCourse() {
         log(userApi.registrations().registrationCourse(UsosRegistrationCourseParams.builder("W04-IST-SI-1-23/24Z",
@@ -94,6 +96,7 @@ public class UsosRegistrationsAPITest extends UsosAPIBaseTest{
         log(userApi.registrations().tokenRegistration(UsosTokenRegistrationParams.builder("1").build()));
     }
 
+    @Disabled("test data is specific to PWr, it does not exist on other installations")
     @Test
     void tokenRegistrationCourse() {
         log(userApi.registrations().tokenRegistrationCourse(UsosTokenRegistrationCourseParams.builder("W04-IST-SI-1-23/24Z",
@@ -101,6 +104,7 @@ public class UsosRegistrationsAPITest extends UsosAPIBaseTest{
                 "2023/24-Z").build()));
     }
 
+    @Disabled("test data is specific to PWr, it does not exist on other installations")
     @Test
     void tokenRegistrationRound() {
         log(userApi.registrations().tokenRegistrationRound(UsosTokenRegistrationRoundParams.builder("1").build()));

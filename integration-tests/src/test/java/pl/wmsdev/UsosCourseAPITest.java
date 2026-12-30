@@ -16,6 +16,7 @@ public class UsosCourseAPITest extends UsosAPIBaseTest {
         log(serverApi.courses().classTypesIndex().values().stream().findFirst().get().name());
     }
 
+    @Disabled("test data is specific to PWr, it does not exist on other installations")
     @Test
     void course() {
         var result = serverApi.courses().course(UsosCourseParam.builder("W13IST-SI0002G").build());
@@ -29,6 +30,7 @@ public class UsosCourseAPITest extends UsosAPIBaseTest {
         log(serverApi.courses().course2(UsosCourseParam.builder("W13IST-SI0002G").build()));
     }
 
+    @Disabled("test data is specific to PWr, it does not exist on other installations")
     @Test
     void courseEdition() {
         log(userApi.courses().courseEdition(UsosCourseEditionParam.builder("W13IST-SI0002G", "2023/24-Z").build()));

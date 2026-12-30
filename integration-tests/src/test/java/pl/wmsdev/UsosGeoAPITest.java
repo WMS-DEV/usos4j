@@ -1,6 +1,7 @@
 package pl.wmsdev;
 
 import lombok.extern.slf4j.Slf4j;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import pl.wmsdev.usos4j.model.common.UsosLanguage;
 import pl.wmsdev.usos4j.model.geo.*;
@@ -8,6 +9,7 @@ import pl.wmsdev.usos4j.model.geo.*;
 @Slf4j
 public class UsosGeoAPITest extends UsosAPIBaseTest {
 
+    @Disabled("test data is specific to PWr, it does not exist on other installations")
     @Test
     void building2() {
         log(serverApi.geo().building2(UsosGeoBuilding2Params.builder("D-20").langpref(UsosLanguage.EN).build()));

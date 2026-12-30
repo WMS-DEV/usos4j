@@ -1,5 +1,6 @@
 package pl.wmsdev;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import pl.wmsdev.usos4j.model.housing.*;
 
@@ -11,11 +12,13 @@ public class UsosHousingAPITest extends UsosAPIBaseTest {
     }
 
 
+    @Disabled("test data is specific to PWr, it does not exist on other installations")
     @Test
     void dormroomType() {
         log(userApi.housing().dormroomType(UsosDormroomTypeParam.builder("Mod_S").build()));
     }
 
+    @Disabled("test data is specific to PWr, it does not exist on other installations")
     @Test
     void residentType() {
         log(userApi.housing().residentType(UsosResidentTypeParam.builder("S").build()));
@@ -61,6 +64,7 @@ public class UsosHousingAPITest extends UsosAPIBaseTest {
         log(userApi.housing().dormroomTypeIndex());
     }
 
+    @Disabled("test data is specific to PWr, it does not exist on other installations")
     @Test
     void allocationPeriod(){
         log(userApi.housing().allocationPeriod(UsosAllocationPeriodParam.builder("1").build()));

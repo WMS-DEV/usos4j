@@ -1,5 +1,6 @@
 package pl.wmsdev;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import pl.wmsdev.usos4j.model.common.UsosLanguage;
 import pl.wmsdev.usos4j.model.progs.*;
@@ -8,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class UsosProgsAPITest extends UsosAPIBaseTest {
 
+	@Disabled("test data is specific to PWr, it does not exist on other installations")
 	@Test
 	void programme() {
 		log(serverApi.progs().programme(UsosProgrammeParam.builder("W04-ISTP-000P-OSIW7").build()));
@@ -37,6 +39,7 @@ public class UsosProgsAPITest extends UsosAPIBaseTest {
 
 	}
 
+	@Disabled("test data is specific to PWr, it does not exist on other installations")
 	@Test
 	void stage() {
 		log(serverApi.progs().stage(UsosStageParam.builder("2I-IST-000").build()));
@@ -48,6 +51,7 @@ public class UsosProgsAPITest extends UsosAPIBaseTest {
 		log(userApi.progs().student().get(0).programme().id());
 	}
 
+	@Disabled("test data is specific to PWr, it does not exist on other installations")
 	@Test
 	void studentProgramme() {
 		log(userApi.progs().studentProgramme(UsosStudentProgrammeParam.builder("95378").build()));

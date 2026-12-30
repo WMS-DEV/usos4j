@@ -22,11 +22,13 @@ public class UsosGradesAPITest extends UsosAPIBaseTest {
         log(userApi.grades().exam(UsosGradesExamParam.builder(36373).build()));
     }
 
+    @Disabled("test data is specific to PWr, it does not exist on other installations")
     @Test
     void grade() {
         log(userApi.grades().grade(UsosGradeParam.builder(36373, 1).build()));
     }
 
+    @Disabled("test data is specific to PWr, it does not exist on other installations")
     @Test
     void gradeType() {
         log(serverApi.grades().gradeType(UsosGradeTypeParam.builder("PWR").build()));

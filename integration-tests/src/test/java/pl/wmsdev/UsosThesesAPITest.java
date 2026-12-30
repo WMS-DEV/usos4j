@@ -1,5 +1,6 @@
 package pl.wmsdev;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import pl.wmsdev.usos4j.model.common.UsosLanguage;
 import pl.wmsdev.usos4j.model.theses.*;
@@ -21,6 +22,7 @@ public class UsosThesesAPITest extends UsosAPIBaseTest {
         log(userApi.theses().theses(UsosThesesParams.builder("15", "16").build()));
     }
 
+    @Disabled("test data is specific to PWr, it does not exist on other installations")
     @Test
     void user() {
         log(userApi.theses().user(UsosThesesUserParams.builder("603960").build()));

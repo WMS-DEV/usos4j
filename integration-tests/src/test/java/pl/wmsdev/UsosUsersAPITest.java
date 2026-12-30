@@ -13,6 +13,7 @@ public class UsosUsersAPITest extends UsosAPIBaseTest {
         log(userApi.users().user2());
     }
 
+    @Disabled("test data is specific to PWr, it does not exist on other installations")
     @Test
     void employmentGroup() {
         log(userApi.users().employmentGroup("N1"));
@@ -66,6 +67,7 @@ public class UsosUsersAPITest extends UsosAPIBaseTest {
         log(result.values().stream().findFirst().get().firstName());
     }
 
+    @Disabled("test data is specific to PWr, it does not exist on other installations")
     @Test
     void searchHistoryAffect() {
         log(userApi.users().searchHistoryAffect("297126"));
@@ -98,6 +100,7 @@ public class UsosUsersAPITest extends UsosAPIBaseTest {
         log(userApi.users().searchCurrentStudents("pl", 20));
     }
 
+    @Disabled("test data is specific to PWr, it does not exist on other installations")
     @Test
     void staffIndex() {
         log(userApi.users().staffIndex(List.of("W4N")));

@@ -1,5 +1,6 @@
 package pl.wmsdev;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import pl.wmsdev.usos4j.model.common.UsosLanguage;
 import pl.wmsdev.usos4j.model.fac.UsosFacultiesResolveFacpatternParams;
@@ -16,6 +17,7 @@ public class UsosFacultiesServerAPITest extends UsosAPIBaseTest {
         log(serverApi.fac().faculties(builder("W4N", "W5", "W11").build()));
     }
 
+    @Disabled("test data is specific to PWr, it does not exist on other installations")
     @Test
     void faculty() {
         log(serverApi.fac().faculty(UsosFacultyParams.builder("W4N").build()));

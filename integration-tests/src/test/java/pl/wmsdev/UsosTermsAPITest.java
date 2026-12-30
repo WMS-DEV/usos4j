@@ -1,5 +1,6 @@
 package pl.wmsdev;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import pl.wmsdev.usos4j.model.terms.*;
 
@@ -13,6 +14,7 @@ public class UsosTermsAPITest extends UsosAPIBaseTest {
         );
     }
 
+    @Disabled("test data is specific to PWr, it does not exist on other installations")
     @Test
     public void term() {
         log(serverApi.terms().term(UsosTermParams.builder("2022/23-Z").build()));
