@@ -9,6 +9,8 @@ import com.fasterxml.jackson.databind.PropertyNamingStrategy;
 import lombok.extern.slf4j.Slf4j;
 import pl.wmsdev.usos4j.model.exceptions.Usos4jException;
 
+import java.util.Optional;
+
 
 @Slf4j
 public final class UsosDeserializationUtils {
@@ -24,6 +26,15 @@ public final class UsosDeserializationUtils {
         } catch (JsonProcessingException e) {
             log.debug(e.toString());
             throw new Usos4jException("Error while deserializing JSON: %s".formatted(json), e);
+        }
+    }
+
+    public static <T> Optional<T> tryDeserialize(String json, Class<T> clazz) {
+        try {
+            return Optional.ofNullable(mapper.readValue(json, clazz));
+        } catch (JsonProcessingException | IllegalArgumentException e) {
+            log.debug("Could not deserialize {}", clazz.getSimpleName(), e);
+            return Optional.empty();
         }
     }
 

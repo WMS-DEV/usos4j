@@ -8,7 +8,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import pl.wmsdev.usos4j.model.common.UsosErrorMessage;
-import pl.wmsdev.usos4j.model.exceptions.Usos4jException;
 import pl.wmsdev.usos4j.model.exceptions.UsosHttpException;
 import pl.wmsdev.usos4j.utils.UsosDeserializationUtils;
 
@@ -37,8 +36,8 @@ public abstract class UsosServerAPIDefinition {
 
     private UsosErrorMessage readErrorMessage(Response response) {
         try {
-            return UsosDeserializationUtils.deserialize(response.getBody(), UsosErrorMessage.class);
-        } catch (IOException | IllegalArgumentException | Usos4jException ignored) {
+            return UsosDeserializationUtils.tryDeserialize(response.getBody(), UsosErrorMessage.class).orElse(null);
+        } catch (IOException ignored) {
             return null;
         }
     }
