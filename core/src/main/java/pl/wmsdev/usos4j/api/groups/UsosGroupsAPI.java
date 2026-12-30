@@ -66,19 +66,16 @@ public class UsosGroupsAPI extends UsosUserAPIDefinition implements UsosGroupsSe
 
     @Override
     public UsosGroup group(UsosGroupParams params) {
-        var fields = FieldSelector.fromRequest(UsosGroup.class);
-        if (accessToken == null) {
-            fields.removeFields("participants");
-        }
-        return requestWithOptionalAccessToken(requestFactory.get("services/groups/group", params, fields),
+        return requestWithOptionalAccessToken(requestFactory.get("services/groups/group", params,
+                        FieldSelector.fromRequest(UsosGroup.class).removeFields(tokenOnlyGroupFields())),
                 UsosGroup.class);
     }
 
     @Override
     public Map<String, UsosGroup> groups(UsosGroupsParams params) {
-        return request(requestFactory.get(
-                "services/groups/groups", params, FieldSelector.fromRequest(UsosGroup.class)
-        ), new TypeReference<>() {});
+        return requestWithOptionalAccessToken(requestFactory.get("services/groups/groups", params,
+                        FieldSelector.fromRequest(UsosGroup.class).removeFields(tokenOnlyGroupFields())),
+                new TypeReference<>() {});
     }
 
     @Override
@@ -90,9 +87,9 @@ public class UsosGroupsAPI extends UsosUserAPIDefinition implements UsosGroupsSe
 
     @Override
     public UsosGroupsLecturer lecturer(UsosGroupsLecturerParams params) {
-        return request(requestFactory.get(
-                "services/groups/lecturer", params, FieldSelector.fromRequest(UsosGroup.class)
-        ), UsosGroupsLecturer.class);
+        return requestWithOptionalAccessToken(requestFactory.get("services/groups/lecturer", params,
+                        FieldSelector.fromRequest(UsosGroup.class).removeFields(tokenOnlyGroupFields())),
+                UsosGroupsLecturer.class);
     }
 
     @Override
@@ -100,5 +97,9 @@ public class UsosGroupsAPI extends UsosUserAPIDefinition implements UsosGroupsSe
         return requestWithAccessToken(requestFactory.get(
                 "services/groups/user", params, FieldSelector.fromRequest(UsosGroup.class)
         ), UsosGroupsUser.class);
+    }
+
+    private String[] tokenOnlyGroupFields() {
+        return accessToken == null ? new String[]{"participants"} : new String[0];
     }
 }

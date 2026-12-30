@@ -11,6 +11,8 @@ import pl.wmsdev.usos4j.model.auth.UsosAccessToken;
 import pl.wmsdev.usos4j.model.courses.UsosCourseEditionParam;
 import pl.wmsdev.usos4j.model.geo.UsosGeoRoomParams;
 import pl.wmsdev.usos4j.model.groups.UsosGroupParams;
+import pl.wmsdev.usos4j.model.groups.UsosGroupsLecturerParams;
+import pl.wmsdev.usos4j.model.groups.UsosGroupsParams;
 
 import java.io.IOException;
 import java.lang.reflect.Constructor;
@@ -108,6 +110,11 @@ class UsosServerApiTest {
         authorization.set(null);
         assertThrows(Exception.class, () -> api.calendar().calendarEvent("1"));
         assertTrue(authorization.get().contains("oauth_token=\"fixture-token\""));
+
+        authorization.set(null);
+        assertThrows(Exception.class, () -> api.groups().groups(UsosGroupsParams.builder("(1,1)").build()));
+        assertTrue(authorization.get().contains("oauth_token=\"fixture-token\""));
+        assertTrue(query.get().contains("participants"));
     }
 
     @Test
@@ -118,6 +125,12 @@ class UsosServerApiTest {
         assertFalse(query.get().contains("user_groups"));
 
         assertThrows(Exception.class, () -> api.groups().group(UsosGroupParams.builder(1, 1).build()));
+        assertFalse(query.get().contains("participants"));
+
+        assertThrows(Exception.class, () -> api.groups().groups(UsosGroupsParams.builder("(1,1)").build()));
+        assertFalse(query.get().contains("participants"));
+
+        assertThrows(Exception.class, () -> api.groups().lecturer(UsosGroupsLecturerParams.builder("1").build()));
         assertFalse(query.get().contains("participants"));
     }
 
