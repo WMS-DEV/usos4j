@@ -8,6 +8,7 @@ import pl.wmsdev.usos4j.model.common.UsosLocalizedString;
 import pl.wmsdev.usos4j.model.exceptions.Usos4jException;
 import pl.wmsdev.usos4j.model.grades.UsosGradesCourseEdition;
 import pl.wmsdev.usos4j.model.news.UsosNewsSearch;
+import pl.wmsdev.usos4j.model.registrations.UsosRegistrationRound;
 import pl.wmsdev.usos4j.model.phones.UsosPhonesPhoneType;
 import pl.wmsdev.usos4j.model.progs.UsosStage;
 import pl.wmsdev.usos4j.model.terms.UsosTerm;
@@ -46,6 +47,15 @@ class UsosJsonFixtureTest {
         assertEquals("Winter semester", term.name().en());
         assertEquals(42, term.orderKey());
         assertTrue(term.isActive());
+    }
+
+    @Test
+    void readsRegistrationRoundDateTimes() {
+        var round = UsosDeserializationUtils.deserialize(
+                "{\"start_date\": \"2026-02-27 15:00:00\", \"end_date\": \"2026-09-30 23:59:00\"}",
+                UsosRegistrationRound.class);
+        assertEquals(LocalDateTime.of(2026, 2, 27, 15, 0), round.startDate());
+        assertEquals(LocalDateTime.of(2026, 9, 30, 23, 59), round.endDate());
     }
 
     @Test
