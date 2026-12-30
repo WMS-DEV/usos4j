@@ -247,7 +247,7 @@ public class UsosTimeTableAPI extends UsosUserAPIDefinition implements UsosTimeT
 
     public String upcomingIcal(String userId, String lang) {
         return requestWithAccessToken(requestFactory.get("services/tt/upcoming_ical",
-                Map.of("user_id", List.of(userId), "lang", List.of(lang))), String.class);
+                Map.of("user_id", List.of(userId), "lang", List.of(lang))));
     }
 
     private Map<String, Collection<String>> getTimeTableFields() {

@@ -170,6 +170,16 @@ class UsosLocalHttpTest {
         assertEquals(0, requests.get());
     }
 
+    @Test
+    void returnsIcalendarBodyAsIs() {
+        var calendar = "BEGIN:VCALENDAR\r\nSUMMARY:Ćwiczenia\r\nEND:VCALENDAR\r\n";
+        response.set(calendar);
+        var result = usos.getUserApi(new UsosAccessToken("fixture-token", "fixture-token-secret"))
+                .timeTable().upcomingIcal("1", "pl");
+        assertEquals(calendar, result);
+        assertSigned(true);
+    }
+
     private Map<String, String> parameters() {
         if (query.get() == null) return Map.of();
         return Arrays.stream(query.get().split("&"))
