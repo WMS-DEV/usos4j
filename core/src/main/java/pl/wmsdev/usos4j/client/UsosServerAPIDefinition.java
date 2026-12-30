@@ -20,6 +20,10 @@ public abstract class UsosServerAPIDefinition {
     protected final OAuth10aService oAuthService;
     protected final ScribeOAuthRequestFactory requestFactory;
 
+    protected boolean signsWithConsumerKey() {
+        return oAuthService instanceof UsosOAuthService;
+    }
+
     @SneakyThrows
     protected String request(OAuthRequest request) {
         try (var response = oAuthService.execute(request)) {

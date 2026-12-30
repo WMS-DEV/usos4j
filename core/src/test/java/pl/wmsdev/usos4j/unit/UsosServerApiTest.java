@@ -9,6 +9,7 @@ import pl.wmsdev.usos4j.client.UsosServerAPI;
 import pl.wmsdev.usos4j.docs.ModifiesData;
 import pl.wmsdev.usos4j.model.auth.UsosAccessToken;
 import pl.wmsdev.usos4j.model.courses.UsosCourseEditionParam;
+import pl.wmsdev.usos4j.model.geo.UsosGeoRoomParams;
 import pl.wmsdev.usos4j.model.groups.UsosGroupParams;
 
 import java.io.IOException;
@@ -118,6 +119,18 @@ class UsosServerApiTest {
 
         assertThrows(Exception.class, () -> api.groups().group(UsosGroupParams.builder(1, 1).build()));
         assertFalse(query.get().contains("participants"));
+    }
+
+    @Test
+    void asksForRoomStaffOnlyWithAConsumerKey() {
+        var params = UsosGeoRoomParams.builder("1").build();
+
+        assertThrows(Exception.class, () -> Usos.anonymous(baseUrl).geo().room(params));
+        assertFalse(query.get().contains("staff"));
+
+        var serverApi = Usos.serverOnly(baseUrl, "fixture-key", "fixture-secret").getServerApi();
+        assertThrows(Exception.class, () -> serverApi.geo().room(params));
+        assertTrue(query.get().contains("staff"));
     }
 
     private static List<Method> modules() {
