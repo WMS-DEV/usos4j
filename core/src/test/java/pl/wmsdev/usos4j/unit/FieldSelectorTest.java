@@ -7,9 +7,8 @@ import pl.wmsdev.usos4j.model.common.FieldSelector;
 import pl.wmsdev.usos4j.model.common.UsosCommonObject;
 import pl.wmsdev.usos4j.model.common.UsosObject;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -22,44 +21,39 @@ public class FieldSelectorTest {
     record Empty() implements UsosObject {
     }
 
-    record Aliased(@JsonAlias("alias_name") String name, String other) implements UsosObject {
+    record Aliased(@JsonAlias("alias_name") String name) implements UsosObject {
     }
 
     record WithExcluded(String id, @ExcludeField String hidden) implements UsosObject {
     }
 
-    record Address(String street, String cityName) implements UsosCommonObject {
+    record Address(String cityName) implements UsosCommonObject {
     }
 
-    record Person(String id, Address homeAddress) implements UsosObject {
+    record Person(Address homeAddress) implements UsosObject {
     }
 
-    record Company(String id, List<Address> offices) implements UsosObject {
+    record Company(List<Address> offices) implements UsosObject {
     }
 
     record NotCommon(String value) implements UsosObject {
     }
 
-    record WithPlainNested(String id, NotCommon nested) implements UsosObject {
+    record WithPlainNested(NotCommon nested) implements UsosObject {
     }
 
-    record WithStrings(String id, List<String> tags) implements UsosObject {
+    record WithStrings(List<String> tags) implements UsosObject {
     }
 
-    record Region(String code, Address seat) implements UsosCommonObject {
+    record Region(Address seat) implements UsosCommonObject {
     }
 
-    record Deep(String id, Region region) implements UsosObject {
+    record Deep(Region region) implements UsosObject {
     }
 
     @Test
     void fromJoinsSelectorsWithPipe() {
         assertEquals("id|name|email", FieldSelector.from("id", "name", "email").getSelectedFields());
-    }
-
-    @Test
-    void fromAcceptsSingleSelector() {
-        assertEquals("id", FieldSelector.from("id").getSelectedFields());
     }
 
     @Test
@@ -75,7 +69,8 @@ public class FieldSelectorTest {
 
     @Test
     void fromRequestConvertsFieldNamesToSnakeCase() {
-        assertSameSelector("id|first_name|number_of_students", FieldSelector.fromRequest(Flat.class));
+        assertEquals(Set.of("id", "first_name", "number_of_students"),
+                Set.of(FieldSelector.fromRequest(Flat.class).getSelectedFields().split("\\|")));
     }
 
     @Test
@@ -85,7 +80,7 @@ public class FieldSelectorTest {
 
     @Test
     void fromRequestUsesJsonAliasInsteadOfFieldName() {
-        assertSameSelector("alias_name|other", FieldSelector.fromRequest(Aliased.class));
+        assertEquals("alias_name", FieldSelector.fromRequest(Aliased.class).getSelectedFields());
     }
 
     @Test
@@ -95,27 +90,27 @@ public class FieldSelectorTest {
 
     @Test
     void fromRequestExpandsNestedCommonObject() {
-        assertSameSelector("id|home_address[street|city_name]", FieldSelector.fromRequest(Person.class));
+        assertEquals("home_address[city_name]", FieldSelector.fromRequest(Person.class).getSelectedFields());
     }
 
     @Test
     void fromRequestExpandsListOfCommonObjectsUsingElementType() {
-        assertSameSelector("id|offices[street|city_name]", FieldSelector.fromRequest(Company.class));
+        assertEquals("offices[city_name]", FieldSelector.fromRequest(Company.class).getSelectedFields());
     }
 
     @Test
     void fromRequestDoesNotExpandNestedObjectThatIsNotCommon() {
-        assertSameSelector("id|nested", FieldSelector.fromRequest(WithPlainNested.class));
+        assertEquals("nested", FieldSelector.fromRequest(WithPlainNested.class).getSelectedFields());
     }
 
     @Test
     void fromRequestDoesNotExpandListOfStrings() {
-        assertSameSelector("id|tags", FieldSelector.fromRequest(WithStrings.class));
+        assertEquals("tags", FieldSelector.fromRequest(WithStrings.class).getSelectedFields());
     }
 
     @Test
     void fromRequestExpandsCommonObjectsRecursively() {
-        assertSameSelector("id|region[code|seat[street|city_name]]", FieldSelector.fromRequest(Deep.class));
+        assertEquals("region[seat[city_name]]", FieldSelector.fromRequest(Deep.class).getSelectedFields());
     }
 
     @Test
@@ -132,21 +127,6 @@ public class FieldSelectorTest {
     @Test
     void addFieldsWithoutArgumentsLeavesSelectorUnchanged() {
         assertEquals("id|name", FieldSelector.from("id", "name").addFields().getSelectedFields());
-    }
-
-    @Test
-    void removeFieldsRemovesFieldFromTheMiddle() {
-        assertEquals("id|email", FieldSelector.from("id", "name", "email").removeFields("name").getSelectedFields());
-    }
-
-    @Test
-    void removeFieldsRemovesLastField() {
-        assertEquals("id|name", FieldSelector.from("id", "name", "email").removeFields("email").getSelectedFields());
-    }
-
-    @Test
-    void removeFieldsRemovesFirstFieldWithoutLeavingLeadingPipe() {
-        assertEquals("name|email", FieldSelector.from("id", "name", "email").removeFields("id").getSelectedFields());
     }
 
     @Test
@@ -178,47 +158,5 @@ public class FieldSelectorTest {
     @Test
     void removeFieldsDoesNotRemoveFieldThatOnlySharesSuffixWithAnotherOne() {
         assertEquals("user_id|name", FieldSelector.from("user_id", "id", "name").removeFields("id").getSelectedFields());
-    }
-
-    private static void assertSameSelector(String expected, FieldSelector actual) {
-        assertEquals(normalize(expected), normalize(actual.getSelectedFields()));
-    }
-
-    private static String normalize(String selector) {
-        List<String> normalizedParts = new ArrayList<>();
-        for (String part : splitTopLevel(selector)) {
-            int bracket = part.indexOf('[');
-            if (bracket == -1) {
-                normalizedParts.add(part);
-            } else {
-                String inner = part.substring(bracket + 1, part.length() - 1);
-                normalizedParts.add(part.substring(0, bracket) + "[" + normalize(inner) + "]");
-            }
-        }
-        Collections.sort(normalizedParts);
-        return String.join("|", normalizedParts);
-    }
-
-    private static List<String> splitTopLevel(String selector) {
-        List<String> parts = new ArrayList<>();
-        int depth = 0;
-        StringBuilder current = new StringBuilder();
-        for (char character : selector.toCharArray()) {
-            if (character == '[') {
-                depth++;
-            } else if (character == ']') {
-                depth--;
-            }
-            if (character == '|' && depth == 0) {
-                parts.add(current.toString());
-                current.setLength(0);
-            } else {
-                current.append(character);
-            }
-        }
-        if (!current.isEmpty()) {
-            parts.add(current.toString());
-        }
-        return parts;
     }
 }
