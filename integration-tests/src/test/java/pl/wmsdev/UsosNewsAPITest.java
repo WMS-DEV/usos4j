@@ -3,6 +3,7 @@ package pl.wmsdev;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public class UsosNewsAPITest extends UsosAPIBaseTest {
@@ -14,7 +15,7 @@ public class UsosNewsAPITest extends UsosAPIBaseTest {
     @Test
     void search() {
         log(userApi.news().search());
-        log(userApi.news().search("2020-01-01"));
+        log(userApi.news().search(LocalDate.of(2020, 1, 1)));
     }
 
     @Disabled

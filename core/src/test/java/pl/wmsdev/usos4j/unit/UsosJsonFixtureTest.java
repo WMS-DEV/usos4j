@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import pl.wmsdev.usos4j.model.common.UsosLocalizedString;
 import pl.wmsdev.usos4j.model.exceptions.Usos4jException;
 import pl.wmsdev.usos4j.model.grades.UsosGradesCourseEdition;
+import pl.wmsdev.usos4j.model.news.UsosNewsSearch;
 import pl.wmsdev.usos4j.model.terms.UsosTerm;
 import pl.wmsdev.usos4j.model.theses.UsosThesesSearch;
 import pl.wmsdev.usos4j.model.timetable.UsosTimeTableActivity;
@@ -51,6 +52,16 @@ class UsosJsonFixtureTest {
         assertFalse(user.hasEmail());
         assertEquals(LocalDate.of(2020, 1, 1), user.previousNames()[0].until());
         assertEquals("Środa", user.officeHours().pl());
+    }
+
+    @Test
+    void readsNewsSearchWithWrappedArticles() {
+        var search = UsosDeserializationUtils.deserialize("""
+                {"items": [{"article": {"id": "1", "category": {"id": "2"}, "faculty": {"id": "3"}}}],
+                 "next_page": false, "total": 1}""", UsosNewsSearch.class);
+        var article = search.items().get(0).article();
+        assertEquals("2", article.category().id());
+        assertEquals("3", article.faculty().id());
     }
 
     @Test
