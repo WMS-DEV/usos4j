@@ -43,6 +43,14 @@ class UsosJsonFixtureTest {
     }
 
     @Test
+    void readsTermDatesOfCourseEdition2() {
+        var term = UsosDeserializationUtils.deserialize("""
+                {"date_from": "2026-10-01", "date_to": "2027-02-21"}""", UsosTerm.class);
+        assertEquals(LocalDate.of(2026, 10, 1), term.startDate());
+        assertEquals(LocalDate.of(2027, 2, 21), term.endDate());
+    }
+
+    @Test
     void readsUnicodeNullAndNestedRecords() throws IOException {
         var user = UsosDeserializationUtils.deserialize(fixture("user.json"), UsosUser.class);
         assertEquals("Żaneta", user.firstName());
