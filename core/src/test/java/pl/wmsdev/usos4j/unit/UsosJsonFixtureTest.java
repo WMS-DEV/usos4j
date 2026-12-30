@@ -1,12 +1,15 @@
 package pl.wmsdev.usos4j.unit;
 
 import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import pl.wmsdev.usos4j.model.exceptions.Usos4jException;
 import pl.wmsdev.usos4j.model.grades.UsosGradesCourseEdition;
 import pl.wmsdev.usos4j.model.terms.UsosTerm;
 import pl.wmsdev.usos4j.model.theses.UsosThesesSearch;
 import pl.wmsdev.usos4j.model.timetable.UsosTimeTableActivity;
+import pl.wmsdev.usos4j.model.timetable.UsosTimeTableClassGroupActivity;
+import pl.wmsdev.usos4j.model.timetable.UsosTimeTableExamActivity;
 import pl.wmsdev.usos4j.model.timetable.UsosTimeTableMeetingActivity;
 import pl.wmsdev.usos4j.model.user.UsosUser;
 import pl.wmsdev.usos4j.utils.UsosDeserializationUtils;
@@ -17,6 +20,7 @@ import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -77,6 +81,51 @@ class UsosJsonFixtureTest {
         assertEquals(LocalDateTime.of(2026, 10, 28, 10, 15), meeting.getStartTime());
         assertEquals(LocalDateTime.of(2026, 10, 28, 11, 0), meeting.getEndTime());
         assertEquals(List.of("42", "43"), meeting.getRelatedUserIds());
+    }
+
+    @Test
+    void readsKnownTimetableTypesAsSubclassesAndKeepsType() {
+        var activities = UsosDeserializationUtils.deserialize(
+                "[{\"type\":\"classgroup\"},{\"type\":\"classgroup2\"},{\"type\":\"meeting\"},{\"type\":\"exam\"}]",
+                UsosTimeTableActivity[].class);
+        assertInstanceOf(UsosTimeTableClassGroupActivity.class, activities[0]);
+        assertInstanceOf(UsosTimeTableClassGroupActivity.class, activities[1]);
+        assertInstanceOf(UsosTimeTableMeetingActivity.class, activities[2]);
+        assertInstanceOf(UsosTimeTableExamActivity.class, activities[3]);
+        assertEquals(List.of("classgroup", "classgroup2", "meeting", "exam"),
+                Arrays.stream(activities).map(UsosTimeTableActivity::getType).toList());
+    }
+
+    @Test
+    void readsUnknownAndMissingTimetableTypesAsPlainActivities() {
+        var activities = UsosDeserializationUtils.deserialize(
+                "[{\"type\":\"holiday\",\"start_time\":\"2026-10-28 10:15:00\",\"end_time\":\"2026-10-28 11:00:00\","
+                        + "\"name\":{\"en\":\"Holiday\"},\"url\":\"https://example.com\",\"room_id\":\"1\"},"
+                        + "{\"url\":\"https://example.com\"},{\"type\":null},{\"type\":\"meeting\"}]",
+                UsosTimeTableActivity[].class);
+        assertEquals(UsosTimeTableActivity.class, activities[0].getClass());
+        assertEquals("holiday", activities[0].getType());
+        assertEquals(LocalDateTime.of(2026, 10, 28, 10, 15), activities[0].getStartTime());
+        assertEquals(LocalDateTime.of(2026, 10, 28, 11, 0), activities[0].getEndTime());
+        assertEquals("Holiday", activities[0].getName().en());
+        assertEquals("https://example.com", activities[0].getUrl());
+        assertEquals(UsosTimeTableActivity.class, activities[1].getClass());
+        assertNull(activities[1].getType());
+        assertEquals("https://example.com", activities[1].getUrl());
+        assertEquals(UsosTimeTableActivity.class, activities[2].getClass());
+        assertNull(activities[2].getType());
+        assertInstanceOf(UsosTimeTableMeetingActivity.class, activities[3]);
+    }
+
+    @Test
+    void writesTimetableTypeOnce() throws IOException {
+        var mapper = new ObjectMapper().findAndRegisterModules();
+        for (var type : List.of("classgroup", "holiday")) {
+            var activity = UsosDeserializationUtils.deserialize("{\"type\":\"" + type + "\"}", UsosTimeTableActivity.class);
+            var json = mapper.writeValueAsString(activity);
+            assertEquals(1, json.split("\"type\"", -1).length - 1, json);
+            assertEquals(type, mapper.readTree(json).get("type").asText());
+        }
     }
 
     @Test

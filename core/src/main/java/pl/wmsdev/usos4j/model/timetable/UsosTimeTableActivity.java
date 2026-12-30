@@ -18,7 +18,8 @@ import java.time.LocalDateTime;
 @ToString
 @EqualsAndHashCode
 @SuperBuilder
-@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type")
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.EXISTING_PROPERTY, property = "type",
+        visible = true, defaultImpl = UsosTimeTableActivity.class)
 @JsonSubTypes({
         @JsonSubTypes.Type(value = UsosTimeTableClassGroupActivity.class, names = {"classgroup2", "classgroup"}),
         @JsonSubTypes.Type(value = UsosTimeTableMeetingActivity.class, name = "meeting"),
