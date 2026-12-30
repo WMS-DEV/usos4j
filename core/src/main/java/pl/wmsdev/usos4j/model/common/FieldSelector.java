@@ -9,8 +9,11 @@ import pl.wmsdev.usos4j.utils.ArrayUtils;
 import pl.wmsdev.usos4j.utils.StringUtils;
 
 import java.lang.reflect.ParameterizedType;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -53,26 +56,42 @@ public class FieldSelector {
         return new FieldSelector(ArrayUtils.joinArray("|", selectors));
     }
 
-    public static FieldSelector fromFormattedString(String format, Class<? extends UsosObject>... usosObjectClasses) {
-        return new FieldSelector(String.format(format, Arrays.stream(usosObjectClasses)
-                .map(FieldSelector::extractFields)));
-    }
-
     public FieldSelector addFields(String... fields) {
+        if (fields.length == 0) {
+            return this;
+        }
         selectedFields += (selectedFields.equals("") ? "" : "|") + String.join("|", fields);
         return this;
     }
 
     public FieldSelector removeFields(String... fields) {
-        for (String field : fields) {
-            int fieldStartIndex = selectedFields.indexOf(field) - (selectedFields.contains("|" + field) ? 1 : 0);
-            if (fieldStartIndex == -1) break;
-            int fieldEndIndex = selectedFields.indexOf(field) + field.length() - 1;
-            if (selectedFields.length() > fieldEndIndex + 1 && selectedFields.charAt(fieldEndIndex + 1) == '[') {
-                fieldEndIndex = selectedFields.indexOf("]", fieldStartIndex);
-            }
-            selectedFields = selectedFields.replace(selectedFields.substring(fieldStartIndex, fieldEndIndex + 1), "");
-        }
+        Set<String> fieldsToRemove = new HashSet<>(Arrays.asList(fields));
+        selectedFields = splitTopLevel(selectedFields).stream()
+                .filter(selector -> !fieldsToRemove.contains(selector.split("\\[", 2)[0]))
+                .collect(Collectors.joining("|"));
         return this;
+    }
+
+    private static List<String> splitTopLevel(String selector) {
+        List<String> selectors = new ArrayList<>();
+        int depth = 0;
+        StringBuilder current = new StringBuilder();
+        for (char character : selector.toCharArray()) {
+            if (character == '[') {
+                depth++;
+            } else if (character == ']') {
+                depth--;
+            }
+            if (character == '|' && depth == 0) {
+                selectors.add(current.toString());
+                current.setLength(0);
+            } else {
+                current.append(character);
+            }
+        }
+        if (!current.isEmpty()) {
+            selectors.add(current.toString());
+        }
+        return selectors;
     }
 }
