@@ -5,7 +5,7 @@ import pl.wmsdev.usos4j.model.common.UsosLanguage;
 import pl.wmsdev.usos4j.model.common.UsosParams;
 
 @Builder
-public record UsosProgrammeSearchParam(UsosLanguage lang, String query, Integer number,
+public record UsosProgrammeSearchParam(UsosLanguage lang, String query, Integer num,
                                        Integer start) implements UsosParams {
 
     public static UsosProgrammeSearchParamBuilder builder(UsosLanguage lang) {
