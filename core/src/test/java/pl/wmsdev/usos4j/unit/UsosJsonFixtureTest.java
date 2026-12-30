@@ -3,6 +3,7 @@ package pl.wmsdev.usos4j.unit;
 import com.fasterxml.jackson.core.type.TypeReference;
 import org.junit.jupiter.api.Test;
 import pl.wmsdev.usos4j.model.exceptions.Usos4jException;
+import pl.wmsdev.usos4j.model.grades.UsosGradesCourseEdition;
 import pl.wmsdev.usos4j.model.terms.UsosTerm;
 import pl.wmsdev.usos4j.model.theses.UsosThesesSearch;
 import pl.wmsdev.usos4j.model.timetable.UsosTimeTableActivity;
@@ -95,6 +96,16 @@ class UsosJsonFixtureTest {
                 () -> UsosDeserializationUtils.deserialize("{\"start_date\":\"not-a-date\"}", UsosTerm.class));
         assertNotNull(invalidJson.getCause());
         assertNotNull(invalidDate.getCause());
+    }
+
+    @Test
+    void readsCourseUnitGradesByExamSession() {
+        var edition = UsosDeserializationUtils.deserialize(
+                "{\"course_units_grades\":{\"100\":[{\"1\":{\"value_symbol\":\"4.0\"},\"2\":null}]}}",
+                UsosGradesCourseEdition.class);
+        var sessions = edition.courseUnitsGrades().get("100")[0];
+        assertEquals("4.0", sessions.get("1").valueSymbol());
+        assertNull(sessions.get("2"));
     }
 
     @Test
