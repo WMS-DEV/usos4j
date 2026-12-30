@@ -9,6 +9,7 @@ import pl.wmsdev.usos4j.docs.NotTested;
 import pl.wmsdev.usos4j.docs.NotTestedReason;
 import pl.wmsdev.usos4j.model.auth.UsosAccessToken;
 import pl.wmsdev.usos4j.model.common.FieldSelector;
+import pl.wmsdev.usos4j.model.courses.UsosCourse;
 import pl.wmsdev.usos4j.model.registrations.*;
 
 import java.util.Arrays;
@@ -31,6 +32,7 @@ public class UsosRegistrationsAPI extends UsosUserAPIDefinition implements UsosR
     public List<UsosCoursesCart> coursesCart() {
         return Arrays.asList(requestWithAccessToken(requestFactory.get(
                 "services/registrations/courses_cart", FieldSelector.fromRequest(UsosCoursesCart.class)
+                        .removeFields("course").addFields(courseSelector())
         ), UsosCoursesCart[].class));
     }
 
@@ -83,6 +85,7 @@ public class UsosRegistrationsAPI extends UsosUserAPIDefinition implements UsosR
     public List<UsosRegistrationRoundCourse> registrationRoundCourses(UsosRegistrationRoundCoursesParams params) {
         return Arrays.asList(requestWithOptionalAccessToken(requestFactory.get(
                 "services/registrations/registration_round_courses", params, FieldSelector.fromRequest(UsosRegistrationRoundCourse.class)
+                        .removeFields("course").addFields(courseSelector())
         ), UsosRegistrationRoundCourse[].class));
     }
 
@@ -136,6 +139,12 @@ public class UsosRegistrationsAPI extends UsosUserAPIDefinition implements UsosR
         return Arrays.asList(requestWithAccessToken(requestFactory.get(
                 "services/registrations/user_token_registrations", params, FieldSelector.fromRequest(UsosTokenRegistration.class)
         ), UsosTokenRegistration[].class));
+    }
+
+    private String courseSelector() {
+        var course = FieldSelector.fromRequest(UsosCourse.class)
+                .removeFields("terms", "lang_id", "is_currently_conducted");
+        return "course[" + course.getSelectedFields() + "]";
     }
 }
 
