@@ -1,5 +1,6 @@
 package pl.wmsdev;
 
+import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import pl.wmsdev.usos4j.model.common.UsosLanguage;
@@ -30,7 +31,9 @@ public class UsosFacultiesServerAPITest extends UsosAPIBaseTest {
 
     @Test
     void resolveFacpattern() {
-        log(serverApi.fac().resolveFacpattern(UsosFacultiesResolveFacpatternParams.builder().addAllAncestors("W4N").build()));
+        var found = serverApi.fac().search(UsosFacultiesSearchParams.builder(UsosLanguage.PL, "").build()).items();
+        Assumptions.assumeFalse(found == null || found.isEmpty(), "no faculty to resolve");
+        log(serverApi.fac().resolveFacpattern(UsosFacultiesResolveFacpatternParams.builder().addAllAncestors(found.get(0).id()).build()));
     }
 
     @Test

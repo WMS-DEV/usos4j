@@ -6,6 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import pl.wmsdev.usos4j.client.Usos;
 import pl.wmsdev.usos4j.model.auth.UsosAccessToken;
+import pl.wmsdev.usos4j.model.fac.UsosFacultiesResolveFacpatternParams;
 import pl.wmsdev.usos4j.model.terms.UsosTerm;
 import pl.wmsdev.usos4j.model.user.UsosUser;
 
@@ -106,6 +107,17 @@ class UsosLocalHttpTest {
         assertEquals(value, parameters().get("search"));
         assertEquals("id|name", parameters().get("fields"));
         assertEquals("ok", parameters().get("existing"));
+        assertSigned(false);
+    }
+
+    @Test
+    void sendsFacpatternOperatorsEncodedOnceAndSignsThem() {
+        response.set("[\"W4N\",\"W5\"]");
+        var faculties = usos.getServerApi().fac().resolveFacpattern(UsosFacultiesResolveFacpatternParams.builder()
+                .addAllAncestors("W4N").addOnlyThis("W5").addAllDescendants("W6").build());
+        assertEquals(java.util.List.of("W4N", "W5"), faculties);
+        assertEquals("/services/fac/resolve_facpattern", path.get());
+        assertEquals("<W4N|=W5|+W6", parameters().get("facpattern"));
         assertSigned(false);
     }
 

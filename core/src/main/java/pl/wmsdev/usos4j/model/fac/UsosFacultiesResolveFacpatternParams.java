@@ -5,9 +5,6 @@ import lombok.Setter;
 import lombok.experimental.Accessors;
 import pl.wmsdev.usos4j.model.common.UsosParams;
 
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
-
 public record UsosFacultiesResolveFacpatternParams(String facpattern) implements UsosParams {
 
     public static UsosFacultiesResolveFacpatternParamsBuilder builder(String facpattern) {
@@ -41,7 +38,7 @@ public record UsosFacultiesResolveFacpatternParams(String facpattern) implements
         }
 
         public UsosFacultiesResolveFacpatternParams build() {
-            return new UsosFacultiesResolveFacpatternParams(URLEncoder.encode(facpattern, StandardCharsets.UTF_8));
+            return new UsosFacultiesResolveFacpatternParams(facpattern);
         }
     }
 }
