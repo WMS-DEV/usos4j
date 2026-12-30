@@ -18,6 +18,7 @@ import pl.wmsdev.usos4j.model.timetable.UsosTimeTableClassGroupActivity;
 import pl.wmsdev.usos4j.model.timetable.UsosTimeTableExamActivity;
 import pl.wmsdev.usos4j.model.timetable.UsosTimeTableMeetingActivity;
 import pl.wmsdev.usos4j.model.user.UsosUser;
+import pl.wmsdev.usos4j.model.user.UsosUserSearchStudent;
 import pl.wmsdev.usos4j.utils.UsosDeserializationUtils;
 
 import java.io.IOException;
@@ -193,6 +194,18 @@ class UsosJsonFixtureTest {
         assertTrue(terms.isEmpty());
         assertTrue(indexed.containsKey("missing"));
         assertNull(indexed.get("missing"));
+    }
+
+    @Test
+    void readsStudentProgrammesOfUserSearch() {
+        var search = UsosDeserializationUtils.deserialize("""
+                {"items": [{"user_id": "1", "active_student_programmes": [
+                  {"id": "2", "programme": {"id": "3"}, "status": "active", "is_primary": true}]}]}""",
+                UsosUserSearchStudent.class);
+        var programme = search.items().get(0).activeStudentProgrammes().get(0);
+        assertEquals("2", programme.id());
+        assertEquals("3", programme.programme().id());
+        assertTrue(programme.isPrimary());
     }
 
     @Test
