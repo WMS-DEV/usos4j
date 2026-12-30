@@ -21,21 +21,22 @@ while IFS= read -r entry; do
 done < <(grep -E '^pl/wmsdev/usos4j/model/.*\.class$' <<< "$baseline_entries")
 released_internal_constructors=()
 constructor_signatures() {
-  javap -protected -classpath "$1" "$2" 2>/dev/null | sed -e 's/^[[:space:]]*//' -e 's/<[^<>]*>//g' -e 's/<[^<>]*>//g' | grep -E "^(public|protected) $2\(" || true
+  xargs -n 200 javap -protected -classpath "$1" 2>/dev/null <<< "$classes" | sed -e 's/^[[:space:]]*//' -e 's/<[^<>]*>//g' -e 's/<[^<>]*>//g' | grep -E '^(public|protected) [^ ($]+\(' || true
 }
-for class in "${internal_constructor_classes[@]}"; do
-  candidate_signatures=$(constructor_signatures "$candidate" "$class")
-  while IFS= read -r signature; do
-    [ -z "$signature" ] && continue
-    if grep -Fxq "$signature" <<< "$candidate_signatures"; then
-      continue
-    fi
-    parameters=${signature#*\(}
-    parameters=${parameters%%)*}
-    parameters=${parameters// /}
-    released_internal_constructors+=("$class#${class##*.}($parameters)")
-  done <<< "$(constructor_signatures "$baseline" "$class")"
-done
+classes=$(printf '%s\n' "${internal_constructor_classes[@]}")
+candidate_signatures=$(constructor_signatures "$candidate")
+while IFS= read -r signature; do
+  [ -z "$signature" ] && continue
+  if grep -Fxq "$signature" <<< "$candidate_signatures"; then
+    continue
+  fi
+  declaration=${signature#* }
+  class=${declaration%%\(*}
+  parameters=${declaration#*\(}
+  parameters=${parameters%%)*}
+  parameters=${parameters// /}
+  released_internal_constructors+=("$class#${class##*.}($parameters)")
+done <<< "$(constructor_signatures "$baseline")"
 while read -r change _; do
   released_internal_constructors+=("$change")
 done < "$(dirname "$0")/accepted-api-changes.txt"
