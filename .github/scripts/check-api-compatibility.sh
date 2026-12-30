@@ -36,7 +36,9 @@ for class in "${internal_constructor_classes[@]}"; do
     released_internal_constructors+=("$class#${class##*.}($parameters)")
   done <<< "$(constructor_signatures "$baseline" "$class")"
 done
-released_internal_constructors+=("pl.wmsdev.usos4j.model.user.UsosUser#room()")
+while read -r change _; do
+  released_internal_constructors+=("$change")
+done < "$(dirname "$0")/accepted-api-changes.txt"
 exclusions=$(IFS=';'; echo "${released_internal_constructors[*]}")
 
 arguments=(

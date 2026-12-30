@@ -59,7 +59,7 @@ class UsosJsonFixtureTest {
         var search = UsosDeserializationUtils.deserialize("""
                 {"items": [{"article": {"id": "1", "category": {"id": "2"}, "faculty": {"id": "3"}}}],
                  "next_page": false, "total": 1}""", UsosNewsSearch.class);
-        var article = search.items().get(0).article();
+        var article = search.items().get(0);
         assertEquals("2", article.category().id());
         assertEquals("3", article.faculty().id());
     }

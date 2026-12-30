@@ -1,0 +1,8 @@
+pl.wmsdev.usos4j.model.common.FieldSelector#fromFormattedString(java.lang.String,java.lang.Class[]) Internal helper, clients should not use it.
+pl.wmsdev.usos4j.model.grades.UsosGradesCourseEdition#courseUnitsGrades() The old element type could not hold the grades, every field was null.
+pl.wmsdev.usos4j.model.grades.UsosGradesExam Only described the wrong shape of courseUnitsGrades().
+pl.wmsdev.usos4j.model.news.UsosNewsArticle#category() USOS returns an object, which a String cannot hold.
+pl.wmsdev.usos4j.model.news.UsosNewsArticle#faculty() USOS returns an object, which a String cannot hold.
+pl.wmsdev.usos4j.model.user.UsosUser#room() USOS returns an object, which a String cannot hold.
+pl.wmsdev.usos4j.model.news.UsosNewsSearch#items() Restores the 1.1.9 type, only differs from unreleased main. Remove after merge.
+pl.wmsdev.usos4j.model.news.UsosNewsSearch$UsosNewsSearchItem Unreleased, only exists on main. Remove after merge.

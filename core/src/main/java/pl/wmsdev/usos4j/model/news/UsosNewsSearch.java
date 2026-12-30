@@ -1,10 +1,19 @@
 package pl.wmsdev.usos4j.model.news;
 
-import pl.wmsdev.usos4j.model.common.UsosCommonObject;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.util.StdConverter;
 
 import java.util.List;
 
-public record UsosNewsSearch(List<UsosNewsSearchItem> items, Boolean nextPage, Integer total) {
+public record UsosNewsSearch(@JsonDeserialize(contentConverter = UsosNewsSearch.ArticleUnwrapper.class)
+                             List<UsosNewsArticle> items, Boolean nextPage, Integer total) {
 
-    public record UsosNewsSearchItem(UsosNewsArticle article) implements UsosCommonObject {}
+    private record UsosNewsSearchItem(UsosNewsArticle article) {}
+
+    private static class ArticleUnwrapper extends StdConverter<UsosNewsSearchItem, UsosNewsArticle> {
+        @Override
+        public UsosNewsArticle convert(UsosNewsSearchItem item) {
+            return item.article();
+        }
+    }
 }

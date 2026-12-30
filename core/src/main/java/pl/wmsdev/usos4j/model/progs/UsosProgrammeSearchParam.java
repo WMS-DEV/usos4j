@@ -11,4 +11,17 @@ public record UsosProgrammeSearchParam(UsosLanguage lang, String query, Integer 
     public static UsosProgrammeSearchParamBuilder builder(UsosLanguage lang) {
         return new UsosProgrammeSearchParamBuilder().lang(lang);
     }
+
+    @Deprecated
+    public Integer number() {
+        return num;
+    }
+
+    public static class UsosProgrammeSearchParamBuilder {
+
+        @Deprecated
+        public UsosProgrammeSearchParamBuilder number(Integer number) {
+            return num(number);
+        }
+    }
 }

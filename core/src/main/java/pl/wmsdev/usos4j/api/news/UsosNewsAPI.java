@@ -71,6 +71,11 @@ public class UsosNewsAPI extends UsosUserAPIDefinition implements UsosNewsServer
         return search(fromDate, 0);
     }
 
+    @Deprecated
+    public UsosNewsSearch search(String fromDate) {
+        return search(LocalDate.parse(fromDate));
+    }
+
     @NotTested(reason = NotTestedReason.NO_DATA)
     @Beta
     public UsosNewsSearch search(LocalDate fromDate, Integer start) {

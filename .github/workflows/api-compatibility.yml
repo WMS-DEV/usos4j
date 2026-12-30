@@ -12,6 +12,7 @@ on:
       - .github/workflows/release.yml
       - .github/workflows/maven-deploy.yml
       - .github/scripts/check-api-compatibility.sh
+      - .github/scripts/accepted-api-changes.txt
       - .github/scripts/test-api-compatibility.sh
   workflow_dispatch:
 
