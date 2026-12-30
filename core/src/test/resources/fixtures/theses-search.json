@@ -1,0 +1,25 @@
+{
+  "items": [
+    {
+      "match": "Synthetic thesis title",
+      "thesis": {
+        "id": "100",
+        "title": "Synthetic thesis title",
+        "type": "MASTER",
+        "language": {"code": "pl", "iso_code": "pol"},
+        "titles": {"pl": "Syntetyczna praca", "en": "Synthetic thesis"},
+        "authors": [],
+        "supervisors": [
+          {
+            "id": "42",
+            "first_name": "Żaneta",
+            "last_name": "Test",
+            "room": {"id": "7", "number": "12a", "building_id": "B1", "building_name": {"pl": "Gmach", "en": "Main building"}}
+          },
+          {"id": "43", "room": null}
+        ]
+      }
+    }
+  ],
+  "next_page": false
+}

@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import org.junit.jupiter.api.Test;
 import pl.wmsdev.usos4j.model.exceptions.Usos4jException;
 import pl.wmsdev.usos4j.model.terms.UsosTerm;
+import pl.wmsdev.usos4j.model.theses.UsosThesesSearch;
 import pl.wmsdev.usos4j.model.timetable.UsosTimeTableActivity;
 import pl.wmsdev.usos4j.model.timetable.UsosTimeTableMeetingActivity;
 import pl.wmsdev.usos4j.model.user.UsosUser;
@@ -42,6 +43,17 @@ class UsosJsonFixtureTest {
         assertFalse(user.hasEmail());
         assertEquals(LocalDate.of(2020, 1, 1), user.previousNames()[0].until());
         assertEquals("Środa", user.officeHours().pl());
+    }
+
+    @Test
+    void readsThesesSearchWithSupervisorRoomObjects() throws IOException {
+        var search = UsosDeserializationUtils.deserialize(fixture("theses-search.json"), UsosThesesSearch.class);
+        var supervisors = search.items().get(0).thesis().supervisors();
+        assertEquals("12a", supervisors.get(0).room().number());
+        assertEquals("B1", supervisors.get(0).room().buildingId());
+        assertEquals("Main building", supervisors.get(0).room().buildingName().en());
+        assertNull(supervisors.get(1).room());
+        assertFalse(search.nextPage());
     }
 
     @Test

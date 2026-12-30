@@ -14,7 +14,7 @@ public record UsosUser(Integer id, String lastName, String middleNames, String f
                        String profileUrl, String[] phoneNumbers, String[] mobileNumbers,
                        UsosLocalizedString officeHours, UsosLocalizedString interests, Boolean hasPhoto,
                        Map<String, String> photoUrls, String studentNumber, String pesel, LocalDate birthDate,
-                       String revenueOfficeId, UsosUserCitizenshipData citizenship, String room,
+                       String revenueOfficeId, UsosUserCitizenshipData citizenship, UsosUserRoomData room,
                        UsosStudentProgramme[] studentProgrammes, UsosUserEmploymentFunction[] employmentFunctions,
                        UsosUserEmploymentPosition[] employmentPositions,
                        UsosCourseEditionConducted[] courseEditionsConducted,
@@ -28,6 +28,8 @@ public record UsosUser(Integer id, String lastName, String middleNames, String f
     public record UsosUserOfficeHoursData(String orcid, String pbnId) {}
 
     public record UsosUserCitizenshipData(String id) {}
+
+    public record UsosUserRoomData(String id, String number, String buildingId, UsosLocalizedString buildingName) {}
 
     public record UsosUserPreviousNamesData(String firstName, String lastName, LocalDate until) {}
 

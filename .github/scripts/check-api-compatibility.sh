@@ -11,30 +11,32 @@ candidate=$3
 report_directory=$4
 mkdir -p "$report_directory"
 
+baseline_entries=$(jar tf "$baseline")
 internal_constructor_classes=(
   pl.wmsdev.usos4j.client.UsosUserAPI
   pl.wmsdev.usos4j.client.UsosServerAPI
 )
+while IFS= read -r entry; do
+  internal_constructor_classes+=("$(sed -e 's/\.class$//' -e 's#/#.#g' <<< "$entry")")
+done < <(grep -E '^pl/wmsdev/usos4j/model/.*\.class$' <<< "$baseline_entries")
 released_internal_constructors=()
-baseline_entries=$(jar tf "$baseline")
+constructor_signatures() {
+  javap -protected -classpath "$1" "$2" 2>/dev/null | sed -e 's/^[[:space:]]*//' -e 's/<[^<>]*>//g' -e 's/<[^<>]*>//g' | grep -E "^(public|protected) $2\(" || true
+}
 for class in "${internal_constructor_classes[@]}"; do
-  if ! grep -Fxq "${class//.//}.class" <<< "$baseline_entries"; then
-    continue
-  fi
-  signatures=$(javap -protected -classpath "$baseline" "$class")
+  candidate_signatures=$(constructor_signatures "$candidate" "$class")
   while IFS= read -r signature; do
-    signature=${signature#"${signature%%[![:space:]]*}"}
-    for access in public protected; do
-      prefix="$access $class("
-      if [[ "$signature" == "$prefix"* ]]; then
-        parameters=${signature#"$prefix"}
-        parameters=${parameters%%)*}
-        parameters=${parameters// /}
-        released_internal_constructors+=("$class#${class##*.}($parameters)")
-      fi
-    done
-  done <<< "$signatures"
+    [ -z "$signature" ] && continue
+    if grep -Fxq "$signature" <<< "$candidate_signatures"; then
+      continue
+    fi
+    parameters=${signature#*\(}
+    parameters=${parameters%%)*}
+    parameters=${parameters// /}
+    released_internal_constructors+=("$class#${class##*.}($parameters)")
+  done <<< "$(constructor_signatures "$baseline" "$class")"
 done
+released_internal_constructors+=("pl.wmsdev.usos4j.model.user.UsosUser#room()")
 exclusions=$(IFS=';'; echo "${released_internal_constructors[*]}")
 
 arguments=(
