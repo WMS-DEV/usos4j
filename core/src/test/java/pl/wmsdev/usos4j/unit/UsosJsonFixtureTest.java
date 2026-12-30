@@ -11,6 +11,8 @@ import pl.wmsdev.usos4j.model.user.UsosUser;
 import pl.wmsdev.usos4j.utils.UsosDeserializationUtils;
 
 import java.io.IOException;
+import java.io.PrintWriter;
+import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -86,13 +88,26 @@ class UsosJsonFixtureTest {
     }
 
     @Test
-    void rejectsInvalidJsonAndInvalidDatesWithOriginalCause() {
+    void rejectsInvalidJsonAndInvalidDatesWithCause() {
         var invalidJson = assertThrows(Usos4jException.class,
                 () -> UsosDeserializationUtils.deserialize("{", UsosTerm.class));
         var invalidDate = assertThrows(Usos4jException.class,
                 () -> UsosDeserializationUtils.deserialize("{\"start_date\":\"not-a-date\"}", UsosTerm.class));
         assertNotNull(invalidJson.getCause());
         assertNotNull(invalidDate.getCause());
+    }
+
+    @Test
+    void keepsInputOutOfDeserializationErrors() {
+        var failure = assertThrows(Usos4jException.class, () -> UsosDeserializationUtils.deserialize(
+                "{\"secret-key\":{\"start_date\":\"secret-value\"}}", new TypeReference<Map<String, UsosTerm>>() {}));
+        var trace = new StringWriter();
+        failure.printStackTrace(new PrintWriter(trace));
+        assertTrue(failure.getMessage().contains("at $[*].start_date (line 1, column "));
+        assertTrue(failure.getMessage().contains("response body sanitized"));
+        assertTrue(failure.getMessage().endsWith("please report it at https://github.com/WMS-DEV/usos4j/issues"));
+        assertTrue(trace.toString().contains("InvalidFormatException"));
+        assertFalse(trace.toString().contains("secret"));
     }
 
     static String fixture(String name) throws IOException {
