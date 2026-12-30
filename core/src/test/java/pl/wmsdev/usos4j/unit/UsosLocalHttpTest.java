@@ -86,6 +86,15 @@ class UsosLocalHttpTest {
     }
 
     @Test
+    void doesNotAskForDormroomsWhichNeedAdminScope() {
+        response.set("[]");
+        usos.getUserApi(new UsosAccessToken("fixture-token", "fixture-token-secret")).housing().dormitoryIndex();
+        var fields = java.util.List.of(parameters().get("fields").split("\\|"));
+        assertTrue(fields.contains("can_i_manage"));
+        assertFalse(fields.contains("dormrooms"));
+    }
+
+    @Test
     void signsUserRequestsAndPreservesFieldsAndDateParameters() throws IOException {
         response.set(UsosJsonFixtureTest.fixture("timetable.json"));
         var activities = usos.getUserApi(new UsosAccessToken("fixture-token", "fixture-token-secret"))
