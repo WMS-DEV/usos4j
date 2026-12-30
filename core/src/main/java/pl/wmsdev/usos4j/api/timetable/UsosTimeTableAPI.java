@@ -262,7 +262,7 @@ public class UsosTimeTableAPI extends UsosUserAPIDefinition implements UsosTimeT
         Map<String, Collection<String>> result = new HashMap<>();
         result.put("fields", List.of("type", "start_time",
                 "end_time", "name", "url", "course_id", "course_name", "lecturer_ids", "group_number", "classgroup_profile_url",
-                "building_name", "building_id", "room_number", "room_id", "unit_id", "classtype_id", "cgwm_id", "frequency"));
+                "building_name", "building_id", "room_number", "room_id", "unit_id", "classtype_id", "classtype_name", "cgwm_id", "frequency"));
         if (userId != null) result.put("user_id", List.of(userId.toString()));
         if (start != null) result.put("start", List.of(UsosDateUtils.formatAsDate(start)));
         if (days != null) result.put("days", List.of(days.toString()));
