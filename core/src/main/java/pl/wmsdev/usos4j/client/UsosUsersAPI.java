@@ -5,6 +5,7 @@ import com.github.scribejava.core.oauth.OAuth10aService;
 import pl.wmsdev.usos4j.docs.Beta;
 import pl.wmsdev.usos4j.docs.Deprecated;
 import pl.wmsdev.usos4j.docs.InProgress;
+import pl.wmsdev.usos4j.docs.ModifiesData;
 import pl.wmsdev.usos4j.model.auth.UsosAccessToken;
 import pl.wmsdev.usos4j.model.user.*;
 
@@ -72,6 +73,7 @@ public class UsosUsersAPI extends UsosUserAPIDefinition {
     }
 
     @Beta
+    @ModifiesData
     public String change(String altEmail) {
         return requestWithAccessToken(requestFactory.get("services/users/change", Map.of("alt_email",
                 List.of(altEmail))));
@@ -151,6 +153,7 @@ public class UsosUsersAPI extends UsosUserAPIDefinition {
                         "phd_student_status", "library_card_id"), "user_ids", userIds)), new TypeReference<>() {});
     }
 
+    @ModifiesData
     public String searchHistoryAffect(String userId) {
         return requestWithAccessToken(requestFactory.get("services/users/search_history_affect", Map.of("user_id",
                 List.of(userId))));

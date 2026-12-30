@@ -5,6 +5,7 @@ import com.github.scribejava.core.oauth.OAuth10aService;
 import pl.wmsdev.usos4j.client.ScribeOAuthRequestFactory;
 import pl.wmsdev.usos4j.client.UsosUserAPIDefinition;
 import pl.wmsdev.usos4j.docs.Beta;
+import pl.wmsdev.usos4j.docs.ModifiesData;
 import pl.wmsdev.usos4j.docs.NotTested;
 import pl.wmsdev.usos4j.docs.NotTestedReason;
 import pl.wmsdev.usos4j.model.auth.UsosAccessToken;
@@ -25,6 +26,7 @@ public class UsosSurveysAPI extends UsosUserAPIDefinition {
      */
     @Beta
     @NotTested(reason = NotTestedReason.NO_ACCESS)
+    @ModifiesData
     public Map fillOut2(UsosSurveysFillOut2Params params) {
         return requestWithAccessToken(requestFactory.get(
                 "services/surveys/fill_out2", params

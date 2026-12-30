@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.github.scribejava.core.oauth.OAuth10aService;
 import pl.wmsdev.usos4j.client.ScribeOAuthRequestFactory;
 import pl.wmsdev.usos4j.client.UsosUserAPIDefinition;
+import pl.wmsdev.usos4j.docs.ModifiesData;
 import pl.wmsdev.usos4j.model.auth.UsosAccessToken;
 import pl.wmsdev.usos4j.model.common.FieldSelector;
 import pl.wmsdev.usos4j.model.common.UsosThesesUserData;
@@ -23,6 +24,7 @@ public class UsosThesesAPI extends UsosUserAPIDefinition {
         ), UsosThesesSearch.class);
     }
 
+    @ModifiesData
     public UsosThesesSearchHistoryAffect searchHistoryAffect(UsosThesesSearchHistoryAffectParams params) {
         return requestWithAccessToken(requestFactory.get(
                 "services/theses/search_history_affect", params

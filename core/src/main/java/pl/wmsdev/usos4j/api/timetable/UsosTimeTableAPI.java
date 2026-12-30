@@ -3,6 +3,7 @@ package pl.wmsdev.usos4j.api.timetable;
 import com.github.scribejava.core.oauth.OAuth10aService;
 import pl.wmsdev.usos4j.client.ScribeOAuthRequestFactory;
 import pl.wmsdev.usos4j.client.UsosUserAPIDefinition;
+import pl.wmsdev.usos4j.docs.ModifiesData;
 import pl.wmsdev.usos4j.model.auth.UsosAccessToken;
 import pl.wmsdev.usos4j.model.timetable.UsosTimeTableActivity;
 import pl.wmsdev.usos4j.model.timetable.UsosTimeTableWebcalUrl;
@@ -106,6 +107,7 @@ public class UsosTimeTableAPI extends UsosUserAPIDefinition implements UsosTimeT
     }
 
 
+    @ModifiesData
     public UsosTimeTableWebcalUrl upcomingShare(String lang) {
         return requestWithAccessToken(requestFactory.get("services/tt/upcoming_share", Map.of("fields", List.of("webcal_url"),
                 "lang", List.of(lang))), UsosTimeTableWebcalUrl.class);

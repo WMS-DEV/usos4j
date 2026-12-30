@@ -3,6 +3,7 @@ package pl.wmsdev.usos4j.api.cards;
 import com.github.scribejava.core.oauth.OAuth10aService;
 import pl.wmsdev.usos4j.client.ScribeOAuthRequestFactory;
 import pl.wmsdev.usos4j.client.UsosUserAPIDefinition;
+import pl.wmsdev.usos4j.docs.ModifiesData;
 import pl.wmsdev.usos4j.model.auth.UsosAccessToken;
 import pl.wmsdev.usos4j.model.cards.*;
 
@@ -17,6 +18,7 @@ public class UsosCardsAPI extends UsosUserAPIDefinition {
         super(oAuthService, requestFactory, accessToken);
     }
 
+    @ModifiesData
     public UsosCardsOrderReply makeMcardOrder() {
         return requestWithAccessToken(requestFactory.get("services/cards/make_mcard_order"), UsosCardsOrderReply.class);
     }
@@ -34,6 +36,7 @@ public class UsosCardsAPI extends UsosUserAPIDefinition {
                 UsosCardsMcardOrder.class);
     }
 
+    @ModifiesData
     public UsosCardsRevokeMcardResponse revokeMcard(String orderId) {
         return requestWithAccessToken(requestFactory.get("services/cards/revoke_mcard", Map.of("order_id", List.of(orderId))),
                 UsosCardsRevokeMcardResponse.class);

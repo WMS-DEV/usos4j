@@ -35,6 +35,7 @@ import pl.wmsdev.usos4j.api.surveys.UsosSurveysAPI;
 import pl.wmsdev.usos4j.api.terms.UsosTermsAPI;
 import pl.wmsdev.usos4j.api.theses.UsosThesesAPI;
 import pl.wmsdev.usos4j.api.timetable.UsosTimeTableAPI;
+import pl.wmsdev.usos4j.docs.ModifiesData;
 import pl.wmsdev.usos4j.model.auth.UsosAccessToken;
 import pl.wmsdev.usos4j.model.auth.UsosRequestToken;
 import pl.wmsdev.usos4j.model.auth.UsosScope;
@@ -95,11 +96,13 @@ public class Usos {
     }
 
     @SneakyThrows
+    @ModifiesData
     public UsosRequestToken getRequestToken() {
         return UsosRequestToken.from(oAuthService.getRequestToken());
     }
 
     @SneakyThrows
+    @ModifiesData
     public UsosAccessToken getAccessToken(UsosRequestToken requestToken, String verifier) {
         return UsosAccessToken.from(oAuthService.getAccessToken(requestToken.toFrameworkToken(), verifier));
     }
