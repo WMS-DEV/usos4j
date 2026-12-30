@@ -8,6 +8,7 @@ import pl.wmsdev.usos4j.model.common.UsosLocalizedString;
 import pl.wmsdev.usos4j.model.exceptions.Usos4jException;
 import pl.wmsdev.usos4j.model.grades.UsosGradesCourseEdition;
 import pl.wmsdev.usos4j.model.news.UsosNewsSearch;
+import pl.wmsdev.usos4j.model.phones.UsosPhonesPhoneType;
 import pl.wmsdev.usos4j.model.progs.UsosStage;
 import pl.wmsdev.usos4j.model.terms.UsosTerm;
 import pl.wmsdev.usos4j.model.theses.UsosThesesSearch;
@@ -43,6 +44,15 @@ class UsosJsonFixtureTest {
         assertEquals("Winter semester", term.name().en());
         assertEquals(42, term.orderKey());
         assertTrue(term.isActive());
+    }
+
+    @Test
+    void readsPhoneTypeDescriptionReturnedAsLangdict() {
+        var type = UsosDeserializationUtils.deserialize("""
+                {"id": "KOM", "description": {"pl": "Telefon komórkowy", "en": ""}}
+                """, UsosPhonesPhoneType.class);
+        assertEquals("Telefon komórkowy", type.description());
+        assertEquals(new UsosLocalizedString("Telefon komórkowy", ""), type.localizedDescription());
     }
 
     @Test
