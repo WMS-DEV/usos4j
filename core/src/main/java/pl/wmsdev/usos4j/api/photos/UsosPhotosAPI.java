@@ -11,7 +11,7 @@ import pl.wmsdev.usos4j.model.photos.UsosPhotosMyPhotoVisibility;
 import java.util.List;
 import java.util.Map;
 
-public class UsosPhotosAPI extends UsosUserAPIDefinition {
+public class UsosPhotosAPI extends UsosUserAPIDefinition implements UsosPhotosServerAPI {
     public UsosPhotosAPI(OAuth10aService oAuthService, ScribeOAuthRequestFactory requestFactory, UsosAccessToken accessToken) {
         super(oAuthService, requestFactory, accessToken);
     }
@@ -24,7 +24,7 @@ public class UsosPhotosAPI extends UsosUserAPIDefinition {
 
     @Beta
     public UsosPhotosCanSeePhoto canSeePhoto(String userId) {
-        return requestWithAccessToken(requestFactory.get("services/photos/can_see_photo", Map.of("fields",
+        return requestWithOptionalAccessToken(requestFactory.get("services/photos/can_see_photo", Map.of("fields",
                 List.of("can_see_photo", "errors"), "user_id", List.of(userId))), UsosPhotosCanSeePhoto.class);
     }
 
@@ -35,7 +35,7 @@ public class UsosPhotosAPI extends UsosUserAPIDefinition {
 
     @Beta
     public String photo(String userId) {
-        return requestWithAccessToken(requestFactory.get("services/photos/photo", Map.of("user_id", List.of(userId))));
+        return requestWithOptionalAccessToken(requestFactory.get("services/photos/photo", Map.of("user_id", List.of(userId))));
     }
 
     @Beta
@@ -45,7 +45,7 @@ public class UsosPhotosAPI extends UsosUserAPIDefinition {
 
     @Beta
     public String photo(String userId, Boolean blankPhoto) {
-        return requestWithAccessToken(requestFactory.get("services/photos/photo", Map.of("blank_photo", List.of(String.valueOf(blankPhoto)),
+        return requestWithOptionalAccessToken(requestFactory.get("services/photos/photo", Map.of("blank_photo", List.of(String.valueOf(blankPhoto)),
                 "user_id", List.of(userId))));
     }
 

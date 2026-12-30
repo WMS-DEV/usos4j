@@ -42,13 +42,13 @@ public class UsosGeoAPI extends UsosUserAPIDefinition implements UsosGeoServerAP
 
     @Override
     public UsosGeoRoom room(UsosGeoRoomParams params) {
-        return requestWithAccessToken(requestFactory.get("services/geo/room",
+        return requestWithOptionalAccessToken(requestFactory.get("services/geo/room",
                 params, FieldSelector.fromRequest(UsosGeoRoom.class)), UsosGeoRoom.class);
     }
 
     @Override
     public Map<String, UsosGeoRoom> rooms(UsosGeoRoomsParams params) {
-        return requestWithAccessToken(requestFactory.get("services/geo/rooms",
+        return requestWithOptionalAccessToken(requestFactory.get("services/geo/rooms",
                         params, FieldSelector.fromRequest(UsosGeoRoom.class)),
                 new TypeReference<>() {
                 });

@@ -33,10 +33,10 @@ public record Sample(String id, int revision) {
   public java.util.List<String> values() { return java.util.List.of(id); }
 }'
 
-for variant in baseline additive; do
+for variant in baseline additive record; do
   bash "$script_directory/check-api-compatibility.sh" "$tool" "$work_directory/baseline.jar" "$work_directory/$variant.jar" "$work_directory/$variant-report"
 done
-for variant in removed generic record; do
+for variant in removed generic; do
   if bash "$script_directory/check-api-compatibility.sh" "$tool" "$work_directory/baseline.jar" "$work_directory/$variant.jar" "$work_directory/$variant-report"; then
     echo "Compatibility gate accepted a breaking $variant change" >&2
     exit 1
@@ -44,7 +44,7 @@ for variant in removed generic record; do
   test -s "$work_directory/$variant-report/report.xml"
 done
 grep -q 'METHOD_RETURN_TYPE_GENERICS_CHANGED' "$work_directory/generic-report/report.xml"
-echo 'Compatibility gate accepts unchanged/additive APIs and rejects removed methods, generic return changes and record constructor changes.'
+echo 'Compatibility gate accepts unchanged/additive APIs and model constructor changes and rejects removed methods and generic return changes.'
 
 build_internal_fixture() {
   name=$1

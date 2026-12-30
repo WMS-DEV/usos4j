@@ -1,5 +1,6 @@
 package pl.wmsdev.usos4j.client;
 
+import pl.wmsdev.usos4j.api.users.UsosUsersServerAPI;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.github.scribejava.core.oauth.OAuth10aService;
 import pl.wmsdev.usos4j.docs.Beta;
@@ -13,7 +14,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-public class UsosUsersAPI extends UsosUserAPIDefinition {
+public class UsosUsersAPI extends UsosUserAPIDefinition implements UsosUsersServerAPI {
 
 
     public UsosUsersAPI(OAuth10aService oAuthService, ScribeOAuthRequestFactory requestFactory,
@@ -29,7 +30,7 @@ public class UsosUsersAPI extends UsosUserAPIDefinition {
     }
 
     public UsosUserEmploymentGroup employmentGroup(String id) {
-        return requestWithAccessToken(requestFactory.get("services/users/employment_group", Map.of("fields",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/employment_group", Map.of("fields",
                 List.of("id", "name", "university_teachers"), "id", List.of(id))), UsosUserEmploymentGroup.class);
     }
 
@@ -44,31 +45,31 @@ public class UsosUsersAPI extends UsosUserAPIDefinition {
     }
 
     public List<UsosUserEmploymentFunction> employmentFunctions(String userId) {
-        return Arrays.asList(requestWithAccessToken(requestFactory.get("services/users/employment_functions", Map.of("fields",
+        return Arrays.asList(requestWithOptionalAccessToken(requestFactory.get("services/users/employment_functions", Map.of("fields",
                 List.of("function", "faculty", "is_official"), "user_id", List.of(userId))), UsosUserEmploymentFunction[].class));
     }
 
     @Deprecated
     public UsosUserTeacher searchCurrentTeachers() {
-        return requestWithAccessToken(requestFactory.get("services/users/search_current_teachers",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/search_current_teachers",
                 Map.of("num", List.of("20"))), UsosUserTeacher.class);
     }
 
     @Deprecated
     public UsosUserTeacher searchCurrentTeachers(Integer start) {
-        return requestWithAccessToken(requestFactory.get("services/users/search_current_teachers",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/search_current_teachers",
                 Map.of("num", List.of("20"), "start", List.of(start.toString()))), UsosUserTeacher.class);
     }
 
     @Deprecated
     public UsosUserTeacher searchCurrentTeachers(String name) {
-        return requestWithAccessToken(requestFactory.get("services/users/search_current_teachers", Map.of("name",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/search_current_teachers", Map.of("name",
                 List.of(name), "num", List.of("20"))), UsosUserTeacher.class);
     }
 
     @Deprecated
     public UsosUserTeacher searchCurrentTeachers(String name, Integer start) {
-        return requestWithAccessToken(requestFactory.get("services/users/search_current_teachers", Map.of("name",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/search_current_teachers", Map.of("name",
                 List.of(name), "num", List.of("20"), "start", List.of(start.toString()))), UsosUserTeacher.class);
     }
 
@@ -86,12 +87,12 @@ public class UsosUsersAPI extends UsosUserAPIDefinition {
     }
 
     public List<UsosUserEmploymentPosition> employmentPositions(String userId) {
-        return Arrays.asList(requestWithAccessToken(requestFactory.get("services/users/employment_positions", Map.of("fields",
+        return Arrays.asList(requestWithOptionalAccessToken(requestFactory.get("services/users/employment_positions", Map.of("fields",
                 List.of("position", "faculty"), "user_id", List.of(userId))), UsosUserEmploymentPosition[].class));
     }
 
     public UsosUserSearch search2(String language) {
-        return requestWithAccessToken(requestFactory.get("services/users/search2", Map.of("fields",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/search2", Map.of("fields",
                 List.of("items[user[id|first_name|middle_names|last_name|previous_names|sex|titles|student_status|" +
                         "staff_status|email_access|email|email_url|has_email|homepage_url|profile_url|phone_numbers|" +
                         "mobile_numbers|office_hours|interests|has_photo|photo_urls|student_number|pesel|birth_date|" +
@@ -102,7 +103,7 @@ public class UsosUsersAPI extends UsosUserAPIDefinition {
     }
 
     public UsosUserSearch search2(String language, Integer start) {
-        return requestWithAccessToken(requestFactory.get("services/users/search2", Map.of("fields",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/search2", Map.of("fields",
                 List.of("items[user[id|first_name|middle_names|last_name|previous_names|sex|titles|student_status|" +
                         "staff_status|email_access|email|email_url|has_email|homepage_url|profile_url|phone_numbers|" +
                         "mobile_numbers|office_hours|interests|has_photo|photo_urls|student_number|pesel|birth_date|" +
@@ -113,7 +114,7 @@ public class UsosUsersAPI extends UsosUserAPIDefinition {
     }
 
     public UsosUserSearch search2(String language, String query) {
-        return requestWithAccessToken(requestFactory.get("services/users/search2", Map.of("fields",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/search2", Map.of("fields",
                         List.of("items[user[id|first_name|middle_names|last_name|previous_names|sex|titles|student_status|" +
                                 "staff_status|email_access|email|email_url|has_email|homepage_url|profile_url|phone_numbers|" +
                                 "mobile_numbers|office_hours|interests|has_photo|photo_urls|student_number|pesel|birth_date|" +
@@ -125,7 +126,7 @@ public class UsosUsersAPI extends UsosUserAPIDefinition {
     }
 
     public UsosUserSearch search2(String language, String query, Integer start) {
-        return requestWithAccessToken(requestFactory.get("services/users/search2", Map.of("fields",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/search2", Map.of("fields",
                         List.of("items[user[id|first_name|middle_names|last_name|previous_names|sex|titles|student_status|" +
                                 "staff_status|email_access|email|email_url|has_email|homepage_url|profile_url|phone_numbers|" +
                                 "mobile_numbers|office_hours|interests|has_photo|photo_urls|student_number|pesel|birth_date|" +
@@ -143,7 +144,7 @@ public class UsosUsersAPI extends UsosUserAPIDefinition {
     }
 
     public Map<Integer, UsosUser> users(List<String> userIds) {
-        return requestWithAccessToken(requestFactory.get("services/users/users", Map.of("fields",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/users", Map.of("fields",
                 List.of("id", "first_name", "middle_names", "last_name", "previous_names", "sex", "titles",
                         "student_status", "staff_status", "email_access", "email", "email_url", "has_email", "homepage_url",
                         "profile_url", "phone_numbers", "mobile_numbers", "office_hours", "interests", "has_photo",
@@ -161,25 +162,25 @@ public class UsosUsersAPI extends UsosUserAPIDefinition {
 
     @Deprecated
     public UsosUserSearchStudent searchStudents() {
-        return requestWithAccessToken(requestFactory.get("services/users/search_students", Map.of("num",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/search_students", Map.of("num",
                 List.of("20"))), UsosUserSearchStudent.class);
     }
 
     @Deprecated
     public UsosUserSearchStudent searchStudents(Integer start) {
-        return requestWithAccessToken(requestFactory.get("services/users/search_students", Map.of("num",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/search_students", Map.of("num",
                 List.of("20"), "start", List.of(start.toString()))), UsosUserSearchStudent.class);
     }
 
     @Deprecated
     public UsosUserSearchStudent searchStudents(String name) {
-        return requestWithAccessToken(requestFactory.get("services/users/search_students", Map.of("name",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/search_students", Map.of("name",
                 List.of(name), "num", List.of("20"))), UsosUserSearchStudent.class);
     }
 
     @Deprecated
     public UsosUserSearchStudent searchStudents(String name, Integer start) {
-        return requestWithAccessToken(requestFactory.get("services/users/search_students", Map.of("name",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/search_students", Map.of("name",
                 List.of(name), "num", List.of("20"), "start", List.of(start.toString()))), UsosUserSearchStudent.class);
     }
 
@@ -195,7 +196,7 @@ public class UsosUsersAPI extends UsosUserAPIDefinition {
     }
 
     public UsosUser user(String userId) {
-        return requestWithAccessToken(requestFactory.get("services/users/user", Map.of("fields",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/user", Map.of("fields",
                 List.of("id", "first_name", "middle_names", "last_name", "previous_names", "sex", "titles",
                         "student_status", "staff_status", "email_access", "email", "email_url", "has_email", "homepage_url",
                         "profile_url", "phone_numbers", "mobile_numbers", "office_hours", "interests", "has_photo",
@@ -206,47 +207,47 @@ public class UsosUsersAPI extends UsosUserAPIDefinition {
     }
 
     public UsosUserPosition position(String id) {
-        return requestWithAccessToken(requestFactory.get("services/users/position", Map.of("fields",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/position", Map.of("fields",
                 List.of("id", "name", "employment_group"), "id", List.of(id))), UsosUserPosition.class);
     }
 
     @Deprecated
     public UsosUserSearchStudent searchCurrentStudents() {
-        return requestWithAccessToken(requestFactory.get("services/users/search_current_students",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/search_current_students",
                 Map.of("num", List.of("20"))), UsosUserSearchStudent.class);
     }
 
     @Deprecated
     public UsosUserSearchStudent searchCurrentStudents(Integer start) {
-        return requestWithAccessToken(requestFactory.get("services/users/search_current_students",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/search_current_students",
                 Map.of("num", List.of("20"), "start", List.of(start.toString()))), UsosUserSearchStudent.class);
     }
 
     @Deprecated
     public UsosUserSearchStudent searchCurrentStudents(String name) {
-        return requestWithAccessToken(requestFactory.get("services/users/search_current_students", Map.of("name",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/search_current_students", Map.of("name",
                 List.of(name), "num", List.of("20"))), UsosUserSearchStudent.class);
     }
 
     @Deprecated
     public UsosUserSearchStudent searchCurrentStudents(String name, Integer start) {
-        return requestWithAccessToken(requestFactory.get("services/users/search_current_students", Map.of("name",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/search_current_students", Map.of("name",
                 List.of(name), "num", List.of("20"), "start", List.of(start.toString()))), UsosUserSearchStudent.class);
     }
 
     public UsosUserUsersIndex staffIndex(List<String> facIds) {
-        return requestWithAccessToken(requestFactory.get("services/users/staff_index", Map.of("fac_ids",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/staff_index", Map.of("fac_ids",
                 facIds, "num", List.of("20"), "fields", List.of("users", "next_page", "total"))), UsosUserUsersIndex.class);
     }
 
     public UsosUserUsersIndex staffIndex(List<String> facIds, Integer start) {
-        return requestWithAccessToken(requestFactory.get("services/users/staff_index", Map.of("fac_ids",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/staff_index", Map.of("fac_ids",
                 facIds, "num", List.of("20"), "fields", List.of("users", "next_page", "total"), "start",
                 List.of(start.toString()))), UsosUserUsersIndex.class);
     }
 
     public UsosUserUsersIndex studentIndex(List<String> programmeIds) {
-        return requestWithAccessToken(requestFactory.get("services/users/student_index", Map.of("programme_ids",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/student_index", Map.of("programme_ids",
                 programmeIds, "num", List.of("20"), "fields", List.of("users[id|first_name|middle_names|last_name|" +
                         "previous_names|sex|titles|student_status|staff_status|email_access|email|email_url|has_email|" +
                         "homepage_url|profile_url|phone_numbers|mobile_numbers|office_hours|interests|has_photo|photo_urls|" +
@@ -256,7 +257,7 @@ public class UsosUsersAPI extends UsosUserAPIDefinition {
     }
 
     public UsosUserUsersIndex studentIndex(List<String> programmeIds, Integer start) {
-        return requestWithAccessToken(requestFactory.get("services/users/student_index", Map.of("programme_ids",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/student_index", Map.of("programme_ids",
                 programmeIds, "num", List.of("20"), "fields", List.of("users[id|first_name|middle_names|last_name|" +
                         "previous_names|sex|titles|student_status|staff_status|email_access|email|email_url|has_email|" +
                         "homepage_url|profile_url|phone_numbers|mobile_numbers|office_hours|interests|has_photo|photo_urls|" +
@@ -267,56 +268,56 @@ public class UsosUsersAPI extends UsosUserAPIDefinition {
     }
 
     public List<UsosUserEmploymentGroup> employmentGroupsIndex() {
-        return Arrays.asList(requestWithAccessToken(requestFactory.get("services/users/employment_groups_index", Map.of("fields",
+        return Arrays.asList(requestWithOptionalAccessToken(requestFactory.get("services/users/employment_groups_index", Map.of("fields",
                 List.of("id", "name", "university_teachers"))), UsosUserEmploymentGroup[].class));
     }
 
     @Deprecated
     public UsosUserSearchStudent search() {
-        return requestWithAccessToken(requestFactory.get("services/users/search", Map.of("num",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/search", Map.of("num",
                 List.of("20"))), UsosUserSearchStudent.class);
     }
 
     @Deprecated
     public UsosUserSearchStudent search(Integer start) {
-        return requestWithAccessToken(requestFactory.get("services/users/search", Map.of("start",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/search", Map.of("start",
                 List.of(start.toString()), "num", List.of("20"))), UsosUserSearchStudent.class);
     }
 
     @Deprecated
     public UsosUserSearchStudent search(String name) {
-        return requestWithAccessToken(requestFactory.get("services/users/search", Map.of("name",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/search", Map.of("name",
                 List.of(name), "num", List.of("20"))), UsosUserSearchStudent.class);
     }
 
     @Deprecated
     public UsosUserSearchStudent search(String name, Integer start) {
-        return requestWithAccessToken(requestFactory.get("services/users/search", Map.of("name",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/search", Map.of("name",
                         List.of(name), "num", List.of("20"), "start", List.of(start.toString()))),
                 UsosUserSearchStudent.class);
     }
 
     @Deprecated
     public UsosUserSearchStudent searchStaff() {
-        return requestWithAccessToken(requestFactory.get("services/users/search_staff", Map.of("num",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/search_staff", Map.of("num",
                 List.of("20"))), UsosUserSearchStudent.class);
     }
 
     @Deprecated
     public UsosUserSearchStudent searchStaff(Integer start) {
-        return requestWithAccessToken(requestFactory.get("services/users/search_staff", Map.of("start",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/search_staff", Map.of("start",
                 List.of(start.toString()), "num", List.of("20"))), UsosUserSearchStudent.class);
     }
 
     @Deprecated
     public UsosUserSearchStudent searchStaff(String name) {
-        return requestWithAccessToken(requestFactory.get("services/users/search_staff", Map.of("name",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/search_staff", Map.of("name",
                 List.of(name), "num", List.of("20"))), UsosUserSearchStudent.class);
     }
 
     @Deprecated
     public UsosUserSearchStudent searchStaff(String name, Integer start) {
-        return requestWithAccessToken(requestFactory.get("services/users/search_staff", Map.of("name",
+        return requestWithOptionalAccessToken(requestFactory.get("services/users/search_staff", Map.of("name",
                         List.of(name), "num", List.of("20"), "start", List.of(start.toString()))),
                 UsosUserSearchStudent.class);
     }

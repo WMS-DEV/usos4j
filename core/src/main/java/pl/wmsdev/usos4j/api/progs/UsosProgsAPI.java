@@ -57,14 +57,14 @@ public class UsosProgsAPI extends UsosUserAPIDefinition implements UsosProgsServ
     }
 
     public UsosStudentProgramme studentProgramme(UsosStudentProgrammeParam params) {
-        return requestWithAccessToken(requestFactory.get(
+        return requestWithOptionalAccessToken(requestFactory.get(
                         "services/progs/student_programme", params,
                         FieldSelector.fromRequest(UsosStudentProgramme.class)),
                 UsosStudentProgramme.class);
     }
 
     public Map<String, UsosStudentProgramme> studentProgrammes(UsosStudentProgrammesParam params) {
-        return requestWithAccessToken(requestFactory.get(
+        return requestWithOptionalAccessToken(requestFactory.get(
                         "services/progs/student_programmes", params,
                         FieldSelector.fromRequest(UsosStudentProgramme.class)),
                 new TypeReference<>() {});

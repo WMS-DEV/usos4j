@@ -41,19 +41,22 @@ public class UsosCoursesAPI extends UsosUserAPIDefinition implements UsosCourses
     }
 
     public UsosCourseEdition courseEdition(UsosCourseEditionParam params) {
-        return requestWithAccessToken(requestFactory.get("services/courses/course_edition",
-                        params, FieldSelector.fromRequest(UsosCourseEdition.class)),
+        var fields = FieldSelector.fromRequest(UsosCourseEdition.class);
+        if (accessToken == null) {
+            fields.removeFields("user_groups");
+        }
+        return requestWithOptionalAccessToken(requestFactory.get("services/courses/course_edition", params, fields),
                 UsosCourseEdition.class);
     }
 
     public UsosCourseEdition2 courseEdition2(UsosCourseEditionParam params) {
-        return requestWithAccessToken(requestFactory.get("services/courses/course_edition2",
+        return requestWithOptionalAccessToken(requestFactory.get("services/courses/course_edition2",
                         params, FieldSelector.fromRequest(UsosCourseEdition2.class)),
                 UsosCourseEdition2.class);
     }
 
     public UsosCourseUnit courseUnit(UsosCourseUnitParam params) {
-        return requestWithAccessToken(requestFactory.get("services/courses/course_unit",
+        return requestWithOptionalAccessToken(requestFactory.get("services/courses/course_unit",
                         params, FieldSelector.fromRequest(UsosCourseUnit.class)),
                 UsosCourseUnit.class);
     }
@@ -78,13 +81,13 @@ public class UsosCoursesAPI extends UsosUserAPIDefinition implements UsosCourses
     }
 
     public UsosUnit unit(UsosUnitParam params) {
-        return requestWithAccessToken(requestFactory.get("services/courses/unit",
+        return requestWithOptionalAccessToken(requestFactory.get("services/courses/unit",
                         params, FieldSelector.fromRequest(UsosUnit.class)),
                 UsosUnit.class);
     }
 
     public Map<String, UsosUnit> units(UsosUnitsParam params) {
-        return requestWithAccessToken(requestFactory.get("services/courses/units",
+        return requestWithOptionalAccessToken(requestFactory.get("services/courses/units",
                         params, FieldSelector.fromRequest(UsosUnit.class)),
                 new TypeReference<>() {});
     }

@@ -1,5 +1,6 @@
 package pl.wmsdev.usos4j.api.timetable;
 
+import java.util.*;
 import pl.wmsdev.usos4j.model.timetable.UsosTimeTableActivity;
 
 import java.time.LocalDate;
@@ -47,4 +48,20 @@ public interface UsosTimeTableServerAPI {
     List<UsosTimeTableActivity> courseEditions(String courseEditionIds, boolean partial, int days);
 
     List<UsosTimeTableActivity> courseEditions(String courseEditionIds);
+
+    default List<UsosTimeTableActivity> room(String roomId, LocalDate start, int days) {
+        throw new UnsupportedOperationException();
+    }
+
+    default List<UsosTimeTableActivity> room(String roomId, LocalDate start) {
+        throw new UnsupportedOperationException();
+    }
+
+    default List<UsosTimeTableActivity> room(String roomId, int days) {
+        throw new UnsupportedOperationException();
+    }
+
+    default List<UsosTimeTableActivity> room(String roomId) {
+        throw new UnsupportedOperationException();
+    }
 }

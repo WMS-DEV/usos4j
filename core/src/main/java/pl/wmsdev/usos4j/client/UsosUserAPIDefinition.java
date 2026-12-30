@@ -35,6 +35,18 @@ public abstract class UsosUserAPIDefinition extends UsosServerAPIDefinition {
         return request(request);
     }
 
+    protected <T> T requestWithOptionalAccessToken(OAuthRequest request, Class<T> responseClazz) {
+        return accessToken == null ? request(request, responseClazz) : requestWithAccessToken(request, responseClazz);
+    }
+
+    protected <T> T requestWithOptionalAccessToken(OAuthRequest request, TypeReference<T> typeReference) {
+        return accessToken == null ? request(request, typeReference) : requestWithAccessToken(request, typeReference);
+    }
+
+    protected String requestWithOptionalAccessToken(OAuthRequest request) {
+        return accessToken == null ? request(request) : requestWithAccessToken(request);
+    }
+
     private void assertAccessTokenPresent() {
         if (accessToken == null) {
             throw new IllegalStateException("Tried to make authenticated request, but no access token is present - " +

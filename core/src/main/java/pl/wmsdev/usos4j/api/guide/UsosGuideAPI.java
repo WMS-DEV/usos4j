@@ -12,7 +12,7 @@ import pl.wmsdev.usos4j.model.guide.*;
 import java.util.List;
 import java.util.Map;
 
-public class UsosGuideAPI extends UsosUserAPIDefinition {
+public class UsosGuideAPI extends UsosUserAPIDefinition implements UsosGuideServerAPI {
 
     public UsosGuideAPI(OAuth10aService oAuthService, ScribeOAuthRequestFactory requestFactory, UsosAccessToken accessToken) {
         super(oAuthService, requestFactory, accessToken);
@@ -20,7 +20,7 @@ public class UsosGuideAPI extends UsosUserAPIDefinition {
 
     @Beta
     public List<UsosGuideChapter> guide(UsosGuideGuideParams params) {
-        return requestWithAccessToken(requestFactory.get(
+        return requestWithOptionalAccessToken(requestFactory.get(
                 "services/guide/guide",
                 params,
                 FieldSelector.fromRequest(UsosGuideChapter.class)
@@ -30,7 +30,7 @@ public class UsosGuideAPI extends UsosUserAPIDefinition {
 
     @Beta
     public UsosGuideChapter chapter(UsosGuideChapterParams params) {
-        return requestWithAccessToken(requestFactory.get(
+        return requestWithOptionalAccessToken(requestFactory.get(
                 "services/guide/chapter",
                 params,
                 FieldSelector.fromRequest(UsosGuideChapter.class)
@@ -39,7 +39,7 @@ public class UsosGuideAPI extends UsosUserAPIDefinition {
 
     @Beta
     public Map<String, UsosGuideChapter> chapters(UsosGuideChaptersParams params) {
-        return requestWithAccessToken(requestFactory.get(
+        return requestWithOptionalAccessToken(requestFactory.get(
                 "services/guide/chapters",
                 params,
                 FieldSelector.fromRequest(UsosGuideChapter.class)
@@ -48,7 +48,7 @@ public class UsosGuideAPI extends UsosUserAPIDefinition {
 
     @Beta
     public UsosGuideEntry entry(UsosGuideEntryParams params) {
-        return requestWithAccessToken(requestFactory.get(
+        return requestWithOptionalAccessToken(requestFactory.get(
                 "services/guide/entry",
                 params,
                 FieldSelector.fromRequest(UsosGuideEntry.class)
@@ -57,7 +57,7 @@ public class UsosGuideAPI extends UsosUserAPIDefinition {
 
     @Beta
     public Map<String, UsosGuideEntry> entries(UsosGuideEntriesParams params) {
-        return requestWithAccessToken(requestFactory.get(
+        return requestWithOptionalAccessToken(requestFactory.get(
                 "services/guide/entries",
                 params,
                 FieldSelector.fromRequest(UsosGuideEntry.class)
@@ -66,7 +66,7 @@ public class UsosGuideAPI extends UsosUserAPIDefinition {
 
     @Beta
     public UsosGuidePage page(UsosGuidePageParams params) {
-        return requestWithAccessToken(requestFactory.get(
+        return requestWithOptionalAccessToken(requestFactory.get(
                 "services/guide/page",
                 params,
                 FieldSelector.fromRequest(UsosGuidePage.class)
@@ -76,7 +76,7 @@ public class UsosGuideAPI extends UsosUserAPIDefinition {
 
     @Beta
     public Map<String, UsosGuidePage> pages(UsosGuidePagesParams params) {
-        return requestWithAccessToken(requestFactory.get(
+        return requestWithOptionalAccessToken(requestFactory.get(
                 "services/guide/pages",
                 params,
                 FieldSelector.fromRequest(UsosGuidePage.class)

@@ -15,4 +15,24 @@ public interface UsosCoursesServerAPI {
     Map<String, UsosCourse> courses(UsosCoursesParam params);
 
     UsosCourseSearch search(UsosCourseSearchParam params);
+
+    default UsosCourseEdition courseEdition(UsosCourseEditionParam params) {
+        throw new UnsupportedOperationException();
+    }
+
+    default UsosCourseEdition2 courseEdition2(UsosCourseEditionParam params) {
+        throw new UnsupportedOperationException();
+    }
+
+    default UsosCourseUnit courseUnit(UsosCourseUnitParam params) {
+        throw new UnsupportedOperationException();
+    }
+
+    default UsosUnit unit(UsosUnitParam params) {
+        throw new UnsupportedOperationException();
+    }
+
+    default Map<String, UsosUnit> units(UsosUnitsParam params) {
+        throw new UnsupportedOperationException();
+    }
 }

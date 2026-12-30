@@ -13,4 +13,12 @@ public interface UsosProgsServerAPI {
     UsosStage stage(UsosStageParam params);
 
     UsosProgrammeSearchResult search(UsosProgrammeSearchParam params);
+
+    default UsosStudentProgramme studentProgramme(UsosStudentProgrammeParam params) {
+        throw new UnsupportedOperationException();
+    }
+
+    default Map<String, UsosStudentProgramme> studentProgrammes(UsosStudentProgrammesParam params) {
+        throw new UnsupportedOperationException();
+    }
 }

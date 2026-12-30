@@ -15,7 +15,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-public class UsosRegistrationsAPI extends UsosUserAPIDefinition {
+public class UsosRegistrationsAPI extends UsosUserAPIDefinition implements UsosRegistrationsServerAPI {
 
     public UsosRegistrationsAPI(OAuth10aService oAuthService, ScribeOAuthRequestFactory requestFactory, UsosAccessToken accessToken) {
         super(oAuthService, requestFactory, accessToken);
@@ -23,7 +23,7 @@ public class UsosRegistrationsAPI extends UsosUserAPIDefinition {
 
     @NotTested(reason = NotTestedReason.NO_DATA)
     public List<UsosRegistrationRound> courseRegistrationRounds(UsosCourseRegistrationRoundsParams params) {
-        return Arrays.asList(requestWithAccessToken(requestFactory.get(
+        return Arrays.asList(requestWithOptionalAccessToken(requestFactory.get(
                 "services/registrations/course_registration_rounds", params, FieldSelector.fromRequest(UsosRegistrationRound.class)
         ), UsosRegistrationRound[].class));
     }
@@ -35,19 +35,19 @@ public class UsosRegistrationsAPI extends UsosUserAPIDefinition {
     }
 
     public List<UsosRegistration> facultyRegistrations(UsosFacultyRegistrationsParams params) {
-        return Arrays.asList(requestWithAccessToken(requestFactory.get(
+        return Arrays.asList(requestWithOptionalAccessToken(requestFactory.get(
                 "services/registrations/faculty_registrations", params, FieldSelector.fromRequest(UsosRegistration.class)
         ), UsosRegistration[].class));
     }
 
     public List<UsosTokenRegistration> facultyTokenRegistrations(UsosFacultyTokenRegistrationsParams params) {
-        return Arrays.asList(requestWithAccessToken(requestFactory.get(
+        return Arrays.asList(requestWithOptionalAccessToken(requestFactory.get(
                 "services/registrations/faculty_token_registrations", params, FieldSelector.fromRequest(UsosTokenRegistration.class)
         ), UsosTokenRegistration[].class));
     }
 
     public UsosRanking ranking(UsosRankingParams params) {
-        return requestWithAccessToken(requestFactory.get(
+        return requestWithOptionalAccessToken(requestFactory.get(
                 "services/registrations/ranking", params, FieldSelector.fromRequest(UsosRanking.class)
         ), UsosRanking.class);
     }
@@ -61,59 +61,59 @@ public class UsosRegistrationsAPI extends UsosUserAPIDefinition {
     }
 
     public UsosRegistration registration(UsosRegistrationParams params) {
-        return requestWithAccessToken(requestFactory.get(
+        return requestWithOptionalAccessToken(requestFactory.get(
                 "services/registrations/registration", params, FieldSelector.fromRequest(UsosRegistration.class)
         ), UsosRegistration.class);
     }
 
     public UsosRegistrationCourse registrationCourse(UsosRegistrationCourseParams params) {
-        return requestWithAccessToken(requestFactory.get(
+        return requestWithOptionalAccessToken(requestFactory.get(
                 "services/registrations/registration_course", params, FieldSelector.fromRequest(UsosRegistrationCourse.class)
         ), UsosRegistrationCourse.class);
     }
 
     @NotTested(reason = NotTestedReason.NO_ACCESS)
     public UsosRegistrationRound registrationRound(UsosRegistrationRoundParams params) {
-        return requestWithAccessToken(requestFactory.get(
+        return requestWithOptionalAccessToken(requestFactory.get(
                 "services/registrations/registration_round", params, FieldSelector.fromRequest(UsosRegistrationRound.class)
         ), UsosRegistrationRound.class);
     }
 
     @NotTested(reason = NotTestedReason.NO_ACCESS)
     public List<UsosRegistrationRoundCourse> registrationRoundCourses(UsosRegistrationRoundCoursesParams params) {
-        return Arrays.asList(requestWithAccessToken(requestFactory.get(
+        return Arrays.asList(requestWithOptionalAccessToken(requestFactory.get(
                 "services/registrations/registration_round_courses", params, FieldSelector.fromRequest(UsosRegistrationRoundCourse.class)
         ), UsosRegistrationRoundCourse[].class));
     }
 
     @NotTested(reason = NotTestedReason.NO_ACCESS)
     public List<UsosRegistrationRound> searchRounds(UsosSearchRoundsParams params) {
-        return Arrays.asList(requestWithAccessToken(requestFactory.get(
+        return Arrays.asList(requestWithOptionalAccessToken(requestFactory.get(
                 "services/registrations/search_rounds", params, FieldSelector.fromRequest(UsosRegistrationRound.class)
         ), UsosRegistrationRound[].class));
     }
 
     public List<UsosTokenRegistrationRound> searchTokenRounds(UsosSearchTokenRoundsParams params) {
-        return Arrays.asList(requestWithAccessToken(requestFactory.get(
+        return Arrays.asList(requestWithOptionalAccessToken(requestFactory.get(
                 "services/registrations/search_token_rounds", params, FieldSelector.fromRequest(UsosTokenRegistrationRound.class)
         ), UsosTokenRegistrationRound[].class));
     }
 
     @NotTested(reason = NotTestedReason.NO_DATA)
     public UsosTokenRegistration tokenRegistration(UsosTokenRegistrationParams params) {
-        return requestWithAccessToken(requestFactory.get(
+        return requestWithOptionalAccessToken(requestFactory.get(
                 "services/registrations/token_registration", params, FieldSelector.fromRequest(UsosTokenRegistration.class)
         ), UsosTokenRegistration.class);
     }
 
     public UsosTokenRegistrationCourse tokenRegistrationCourse(UsosTokenRegistrationCourseParams params) {
-        return requestWithAccessToken(requestFactory.get(
+        return requestWithOptionalAccessToken(requestFactory.get(
                 "services/registrations/token_registration_course", params, FieldSelector.fromRequest(UsosTokenRegistrationCourse.class)
         ), UsosTokenRegistrationCourse.class);
     }
 
     public UsosTokenRegistrationRound tokenRegistrationRound(UsosTokenRegistrationRoundParams params) {
-        return requestWithAccessToken(requestFactory.get(
+        return requestWithOptionalAccessToken(requestFactory.get(
                 "services/registrations/token_registration_round", params, FieldSelector.fromRequest(UsosTokenRegistrationRound.class)
         ), UsosTokenRegistrationRound.class);
     }

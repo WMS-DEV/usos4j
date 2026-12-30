@@ -15,7 +15,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-public class UsosNewsAPI extends UsosUserAPIDefinition {
+public class UsosNewsAPI extends UsosUserAPIDefinition implements UsosNewsServerAPI {
     public UsosNewsAPI(OAuth10aService oAuthService, ScribeOAuthRequestFactory requestFactory, UsosAccessToken accessToken) {
         super(oAuthService, requestFactory, accessToken);
     }
@@ -23,7 +23,7 @@ public class UsosNewsAPI extends UsosUserAPIDefinition {
     @NotTested(reason = NotTestedReason.NO_DATA)
     @Beta
     public UsosNewsArticle article(String articleId) {
-        return requestWithAccessToken(requestFactory.get("services/news/article", Map.of("article_id", List.of(articleId),
+        return requestWithOptionalAccessToken(requestFactory.get("services/news/article", Map.of("article_id", List.of(articleId),
                 "fields", List.of("id", "author", "publication_date", "title", "headline_html", "content_html",
                         "expiry_date", "category", "faculty", "image_urls", "image_description", "event"))), UsosNewsArticle.class);
     }
@@ -31,28 +31,28 @@ public class UsosNewsAPI extends UsosUserAPIDefinition {
     @NotTested(reason = NotTestedReason.NO_DATA)
     @Beta
     public List<UsosNewsArticle> articles(List<String> articleIds) {
-        return Arrays.asList(requestWithAccessToken(requestFactory.get("services/news/articles", Map.of("article_ids",
+        return Arrays.asList(requestWithOptionalAccessToken(requestFactory.get("services/news/articles", Map.of("article_ids",
                 articleIds, "fields", List.of("id", "author", "publication_date", "title", "headline_html", "content_html",
                         "expiry_date", "category", "faculty", "image_urls", "image_description", "event"))), UsosNewsArticle[].class));
     }
 
     @Beta
     public List<UsosNewsCategoryIndex> categoryIndex() {
-        return Arrays.asList(requestWithAccessToken(requestFactory.get("services/news/category_index", Map.of("fields",
+        return Arrays.asList(requestWithOptionalAccessToken(requestFactory.get("services/news/category_index", Map.of("fields",
                 List.of("id", "name"))), UsosNewsCategoryIndex[].class));
     }
 
     @NotTested(reason = NotTestedReason.NO_DATA)
     @Beta
     public UsosNewsSearch search() {
-        return requestWithAccessToken(requestFactory.get("services/news/search", Map.of("fields",
+        return requestWithOptionalAccessToken(requestFactory.get("services/news/search", Map.of("fields",
                 List.of("items", "next_page", "total"), "num", List.of("100"))), UsosNewsSearch.class);
     }
 
     @NotTested(reason = NotTestedReason.NO_DATA)
     @Beta
     public UsosNewsSearch search(String fromDate) {
-        return requestWithAccessToken(requestFactory.get("services/news/search", Map.of("fields", List.of("items",
+        return requestWithOptionalAccessToken(requestFactory.get("services/news/search", Map.of("fields", List.of("items",
                 "next_page", "total"), "num", List.of("100"), "from_date", List.of(fromDate))), UsosNewsSearch.class);
     }
 }

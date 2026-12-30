@@ -12,14 +12,14 @@ import pl.wmsdev.usos4j.model.theses.*;
 
 import java.util.Map;
 
-public class UsosThesesAPI extends UsosUserAPIDefinition {
+public class UsosThesesAPI extends UsosUserAPIDefinition implements UsosThesesServerAPI {
 
     public UsosThesesAPI(OAuth10aService oAuthService, ScribeOAuthRequestFactory requestFactory, UsosAccessToken accessToken) {
         super(oAuthService, requestFactory, accessToken);
     }
 
     public UsosThesesSearch search(UsosThesesSearchParams params) {
-        return requestWithAccessToken(requestFactory.get(
+        return requestWithOptionalAccessToken(requestFactory.get(
                 "services/theses/search", params, FieldSelector.fromRequest(UsosThesesSearch.class)
         ), UsosThesesSearch.class);
     }
@@ -32,25 +32,25 @@ public class UsosThesesAPI extends UsosUserAPIDefinition {
     }
 
     public UsosThesis thesis(UsosThesisParams params) {
-        return requestWithAccessToken(requestFactory.get(
+        return requestWithOptionalAccessToken(requestFactory.get(
                 "services/theses/thesis", params, FieldSelector.fromRequest(UsosThesis.class)
         ), UsosThesis.class);
     }
 
     public Map<String, UsosThesis> theses(UsosThesesParams params) {
-        return requestWithAccessToken(requestFactory.get(
+        return requestWithOptionalAccessToken(requestFactory.get(
                 "services/theses/theses", params, FieldSelector.fromRequest(UsosThesis.class)
         ), new TypeReference<>() {});
     }
 
     public UsosThesesUserData user(UsosThesesUserParams params) {
-        return requestWithAccessToken(requestFactory.get(
+        return requestWithOptionalAccessToken(requestFactory.get(
                 "services/theses/user", params, FieldSelector.fromRequest(UsosThesesUserData.class)
         ), UsosThesesUserData.class);
     }
 
     public Map<String, UsosThesesUserData> users(UsosThesesUsersParams params) {
-        return requestWithAccessToken(requestFactory.get(
+        return requestWithOptionalAccessToken(requestFactory.get(
                 "services/theses/users", params, FieldSelector.fromRequest(UsosThesesUserData.class)
         ), new TypeReference<>() {});
     }

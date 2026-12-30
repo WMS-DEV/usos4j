@@ -20,7 +20,7 @@ public class UsosHousingAPI extends UsosUserAPIDefinition implements UsosHousing
 
     @Beta
     public Map<String, UsosDormitory> dormitories(UsosDormitoriesParam params) {
-        return requestWithAccessToken(requestFactory.get(
+        return requestWithOptionalAccessToken(requestFactory.get(
                 "services/housing/dormitories", params,
                 FieldSelector.fromRequest(UsosDormitory.class)
         ), new TypeReference<>() {});
@@ -53,7 +53,7 @@ public class UsosHousingAPI extends UsosUserAPIDefinition implements UsosHousing
 
     @Beta
     public Map<String, UsosAllocationPeriod> allocationPeriods(UsosAllocationPeriodsParam params) {
-        return requestWithAccessToken(requestFactory.get(
+        return requestWithOptionalAccessToken(requestFactory.get(
                 "services/housing/allocation_periods", params,
                 FieldSelector.fromRequest(UsosAllocationPeriod.class)
         ), new TypeReference<>() {});
@@ -77,7 +77,7 @@ public class UsosHousingAPI extends UsosUserAPIDefinition implements UsosHousing
 
     @Beta
     public UsosDormitory dormitory(UsosDormitoryParam params) {
-        return requestWithAccessToken(requestFactory.get(
+        return requestWithOptionalAccessToken(requestFactory.get(
                 "services/housing/dormitory", params,
                 FieldSelector.fromRequest(UsosDormitory.class)
         ), UsosDormitory.class);
@@ -85,7 +85,7 @@ public class UsosHousingAPI extends UsosUserAPIDefinition implements UsosHousing
 
     @Beta
     public List<UsosDormitory> dormitoryIndex() {
-        return requestWithAccessToken(requestFactory.get(
+        return requestWithOptionalAccessToken(requestFactory.get(
                 "services/housing/dormitory_index",
                 FieldSelector.fromRequest(UsosDormitory.class)
         ), new TypeReference<>() {});
@@ -93,7 +93,7 @@ public class UsosHousingAPI extends UsosUserAPIDefinition implements UsosHousing
 
     @Beta
     public List<UsosResidentType> residentTypeIndex() {
-        return requestWithAccessToken(requestFactory.get(
+        return requestWithOptionalAccessToken(requestFactory.get(
                 "services/housing/resident_type_index",
                 FieldSelector.fromRequest(UsosResidentType.class)
         ), new TypeReference<>() {});
@@ -101,7 +101,7 @@ public class UsosHousingAPI extends UsosUserAPIDefinition implements UsosHousing
 
     @Beta
     public List<UsosAllocationPeriod> allocationPeriodIndex() {
-        return requestWithAccessToken(requestFactory.get(
+        return requestWithOptionalAccessToken(requestFactory.get(
                 "services/housing/allocation_period_index",
                 FieldSelector.fromRequest(UsosAllocationPeriod.class)
         ), new TypeReference<>() {});

@@ -186,22 +186,22 @@ public class UsosTimeTableAPI extends UsosUserAPIDefinition implements UsosTimeT
     }
 
     public List<UsosTimeTableActivity> room(String roomId, LocalDate start, int days) {
-        return Arrays.asList(requestWithAccessToken(requestFactory.get("services/tt/room",
+        return Arrays.asList(requestWithOptionalAccessToken(requestFactory.get("services/tt/room",
                 CollectionUtils.mergeMaps(Map.of("room_id", List.of(roomId)), getTimeTableParams(start, days))), UsosTimeTableActivity[].class));
     }
 
     public List<UsosTimeTableActivity> room(String roomId, LocalDate start) {
-        return Arrays.asList(requestWithAccessToken(requestFactory.get("services/tt/room",
+        return Arrays.asList(requestWithOptionalAccessToken(requestFactory.get("services/tt/room",
                 CollectionUtils.mergeMaps(Map.of("room_id", List.of(roomId)), getTimeTableParams(start, null))), UsosTimeTableActivity[].class));
     }
 
     public List<UsosTimeTableActivity> room(String roomId, int days) {
-        return Arrays.asList(requestWithAccessToken(requestFactory.get("services/tt/room",
+        return Arrays.asList(requestWithOptionalAccessToken(requestFactory.get("services/tt/room",
                 CollectionUtils.mergeMaps(Map.of("room_id", List.of(roomId)), getTimeTableParams(null, days))), UsosTimeTableActivity[].class));
     }
 
     public List<UsosTimeTableActivity> room(String roomId) {
-        return Arrays.asList(requestWithAccessToken(requestFactory.get("services/tt/room",
+        return Arrays.asList(requestWithOptionalAccessToken(requestFactory.get("services/tt/room",
                 CollectionUtils.mergeMaps(Map.of("room_id", List.of(roomId)), getTimeTableFields())), UsosTimeTableActivity[].class));
     }
 

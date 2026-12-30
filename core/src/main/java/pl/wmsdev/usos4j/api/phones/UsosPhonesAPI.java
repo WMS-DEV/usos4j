@@ -27,8 +27,8 @@ public class UsosPhonesAPI extends UsosUserAPIDefinition implements UsosPhonesSe
     }
 
     public UsosPhonesPhoneNumber phoneNumber(String phoneId) {
-        return requestWithAccessToken(requestFactory.get("services/phones/phone_number", Map.of("fields", List.of("number", "comment", "phone_type"),
-                "phone_id", List.of(phoneId))), UsosPhonesPhoneNumber.class);
+        return requestWithOptionalAccessToken(requestFactory.get("services/phones/phone_number", Map.of("fields",
+                List.of("number", "comment", "phone_type"), "phone_id", List.of(phoneId))), UsosPhonesPhoneNumber.class);
     }
 
 }

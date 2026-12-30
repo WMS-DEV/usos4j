@@ -66,9 +66,12 @@ public class UsosGroupsAPI extends UsosUserAPIDefinition implements UsosGroupsSe
 
     @Override
     public UsosGroup group(UsosGroupParams params) {
-        return requestWithAccessToken(requestFactory.get(
-                "services/groups/group", params, FieldSelector.fromRequest(UsosGroup.class)
-        ), UsosGroup.class);
+        var fields = FieldSelector.fromRequest(UsosGroup.class);
+        if (accessToken == null) {
+            fields.removeFields("participants");
+        }
+        return requestWithOptionalAccessToken(requestFactory.get("services/groups/group", params, fields),
+                UsosGroup.class);
     }
 
     @Override

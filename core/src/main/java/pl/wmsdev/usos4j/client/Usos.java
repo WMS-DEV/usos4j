@@ -164,7 +164,14 @@ public class Usos {
                 new UsosCoursesAPI(oAuthService, requestFactory, null),
                 new UsosProgsAPI(oAuthService, requestFactory, null),
                 new UsosGeoAPI(oAuthService, requestFactory, null),
-                new UsosHousingAPI(oAuthService, requestFactory, null));
+                new UsosHousingAPI(oAuthService, requestFactory, null),
+                new UsosCalendarAPI(oAuthService, requestFactory, null),
+                new UsosGuideAPI(oAuthService, requestFactory, null),
+                new UsosNewsAPI(oAuthService, requestFactory, null),
+                new UsosPhotosAPI(oAuthService, requestFactory, null),
+                new UsosRegistrationsAPI(oAuthService, requestFactory, null),
+                new UsosThesesAPI(oAuthService, requestFactory, null),
+                new UsosUsersAPI(oAuthService, requestFactory, null));
     }
 
 }
