@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import pl.wmsdev.usos4j.client.Usos;
 import pl.wmsdev.usos4j.model.auth.UsosAccessToken;
 import pl.wmsdev.usos4j.model.exceptions.UsosHttpException;
+import pl.wmsdev.usos4j.model.fac.UsosFacultiesFactsheetGetParams;
 import pl.wmsdev.usos4j.model.fac.UsosFacultiesResolveFacpatternParams;
 import pl.wmsdev.usos4j.model.terms.UsosTerm;
 import pl.wmsdev.usos4j.model.user.UsosUser;
@@ -16,6 +17,7 @@ import java.net.InetSocketAddress;
 import java.net.URLDecoder;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.Map;
@@ -37,6 +39,7 @@ class UsosLocalHttpTest {
     private final AtomicReference<String> query = new AtomicReference<>();
     private final AtomicReference<String> authorization = new AtomicReference<>();
     private final AtomicReference<String> response = new AtomicReference<>();
+    private final AtomicReference<byte[]> binaryResponse = new AtomicReference<>();
     private final AtomicInteger requests = new AtomicInteger();
     private final AtomicInteger status = new AtomicInteger(200);
 
@@ -49,7 +52,7 @@ class UsosLocalHttpTest {
             path.set(exchange.getRequestURI().getPath());
             query.set(exchange.getRequestURI().getRawQuery());
             authorization.set(exchange.getRequestHeaders().getFirst("Authorization"));
-            var body = response.get().getBytes(StandardCharsets.UTF_8);
+            var body = binaryResponse.get() != null ? binaryResponse.get() : response.get().getBytes(StandardCharsets.UTF_8);
             exchange.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
             exchange.sendResponseHeaders(status.get(), body.length);
             try (var output = exchange.getResponseBody()) {
@@ -168,6 +171,30 @@ class UsosLocalHttpTest {
         assertThrows(IllegalStateException.class, () -> usos.getUserApi(null).users().user());
         assertThrows(IllegalStateException.class, () -> usos.revokeToken(null));
         assertEquals(0, requests.get());
+    }
+
+    @Test
+    void returnsBinaryBodiesByteForByte() throws IOException {
+        var bytes = new byte[]{'%', 'P', 'D', 'F', (byte) 0xff, (byte) 0xd8, 0, (byte) 0x80};
+        binaryResponse.set(bytes);
+        var user = usos.getUserApi(new UsosAccessToken("fixture-token", "fixture-token-secret"));
+
+        var photo = user.photos().photo().toPath();
+        try {
+            assertArrayEquals(bytes, Files.readAllBytes(photo));
+        } finally {
+            Files.delete(photo);
+        }
+        assertArrayEquals(bytes, (byte[]) user.users().photo());
+        assertSigned(true);
+
+        var factsheet = usos.getServerApi().fac()
+                .factsheetGet(UsosFacultiesFactsheetGetParams.builder("fixture").build()).toPath();
+        try {
+            assertArrayEquals(bytes, Files.readAllBytes(factsheet));
+        } finally {
+            Files.delete(factsheet);
+        }
     }
 
     @Test

@@ -1,5 +1,6 @@
 package pl.wmsdev.usos4j.api.photos;
 
+import lombok.SneakyThrows;
 import com.github.scribejava.core.oauth.OAuth10aService;
 import pl.wmsdev.usos4j.client.ScribeOAuthRequestFactory;
 import pl.wmsdev.usos4j.client.UsosUserAPIDefinition;
@@ -8,6 +9,8 @@ import pl.wmsdev.usos4j.model.auth.UsosAccessToken;
 import pl.wmsdev.usos4j.model.photos.UsosPhotosCanSeePhoto;
 import pl.wmsdev.usos4j.model.photos.UsosPhotosMyPhotoVisibility;
 
+import java.io.File;
+import java.nio.file.Files;
 import java.util.List;
 import java.util.Map;
 
@@ -29,24 +32,30 @@ public class UsosPhotosAPI extends UsosUserAPIDefinition implements UsosPhotosSe
     }
 
     @Beta
-    public String photo() {
-        return requestWithAccessToken(requestFactory.get("services/photos/photo"));
+    public File photo() {
+        return toFile(requestBytesWithAccessToken(requestFactory.get("services/photos/photo")));
     }
 
     @Beta
-    public String photo(String userId) {
-        return requestWithOptionalAccessToken(requestFactory.get("services/photos/photo", Map.of("user_id", List.of(userId))));
+    public File photo(String userId) {
+        return toFile(requestBytesWithOptionalAccessToken(requestFactory.get("services/photos/photo", Map.of("user_id", List.of(userId)))));
     }
 
     @Beta
-    public String photo(Boolean blankPhoto) {
-        return requestWithAccessToken(requestFactory.get("services/photos/photo", Map.of("blank_photo", List.of(String.valueOf(blankPhoto)))));
+    public File photo(Boolean blankPhoto) {
+        return toFile(requestBytesWithAccessToken(requestFactory.get("services/photos/photo",
+                Map.of("blank_photo", List.of(String.valueOf(blankPhoto))))));
     }
 
     @Beta
-    public String photo(String userId, Boolean blankPhoto) {
-        return requestWithOptionalAccessToken(requestFactory.get("services/photos/photo", Map.of("blank_photo", List.of(String.valueOf(blankPhoto)),
-                "user_id", List.of(userId))));
+    public File photo(String userId, Boolean blankPhoto) {
+        return toFile(requestBytesWithOptionalAccessToken(requestFactory.get("services/photos/photo",
+                Map.of("blank_photo", List.of(String.valueOf(blankPhoto)), "user_id", List.of(userId)))));
+    }
+
+    @SneakyThrows
+    private File toFile(byte[] jpeg) {
+        return Files.write(Files.createTempFile("usos-photo-", ".jpg"), jpeg).toFile();
     }
 
     public UsosPhotosMyPhotoVisibility myPhotoVisibility() {

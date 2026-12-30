@@ -36,7 +36,7 @@ public class UsosUsersAPI extends UsosUserAPIDefinition implements UsosUsersServ
 
     @Deprecated
     public Object photo() {
-        return requestWithAccessToken(requestFactory.get("services/users/photo"));
+        return requestBytesWithAccessToken(requestFactory.get("services/users/photo"));
     }
 
     public List<UsosUserEmploymentFunction> employmentFunctions() {

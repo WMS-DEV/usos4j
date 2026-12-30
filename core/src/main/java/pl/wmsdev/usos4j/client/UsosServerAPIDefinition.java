@@ -26,15 +26,30 @@ public abstract class UsosServerAPIDefinition {
 
     @SneakyThrows
     protected String request(OAuthRequest request) {
-        try (var response = oAuthService.execute(request)) {
-            if (response.getCode() < 200 || response.getCode() >= 300) {
-                String endpoint = request.getUrl().split("[?#]", 2)[0];
-                UsosErrorMessage errorMessage = readErrorMessage(response);
-                throw new UsosHttpException(response.getCode(), endpoint, errorMessage);
-            }
+        try (var response = execute(request)) {
             String result = response.getBody();
             log.debug(result);
             return result;
+        }
+    }
+
+    @SneakyThrows
+    protected byte[] requestBytes(OAuthRequest request) {
+        try (var response = execute(request)) {
+            return response.getStream().readAllBytes();
+        }
+    }
+
+    @SneakyThrows
+    private Response execute(OAuthRequest request) {
+        var response = oAuthService.execute(request);
+        if (response.getCode() >= 200 && response.getCode() < 300) {
+            return response;
+        }
+        try (response) {
+            String endpoint = request.getUrl().split("[?#]", 2)[0];
+            UsosErrorMessage errorMessage = readErrorMessage(response);
+            throw new UsosHttpException(response.getCode(), endpoint, errorMessage);
         }
     }
 

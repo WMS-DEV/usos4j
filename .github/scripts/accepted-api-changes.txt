@@ -6,3 +6,9 @@ pl.wmsdev.usos4j.model.news.UsosNewsArticle#faculty() USOS returns an object, wh
 pl.wmsdev.usos4j.model.user.UsosUser#room() USOS returns an object, which a String cannot hold.
 pl.wmsdev.usos4j.model.news.UsosNewsSearch#items() Restores the 1.1.9 type, only differs from unreleased main. Remove after merge.
 pl.wmsdev.usos4j.model.news.UsosNewsSearch$UsosNewsSearchItem Unreleased, only exists on main. Remove after merge.
+pl.wmsdev.usos4j.api.photos.UsosPhotosAPI#photo() The returned String was a corrupted JPEG, now a File.
+pl.wmsdev.usos4j.api.photos.UsosPhotosAPI#photo(java.lang.String) The returned String was a corrupted JPEG, now a File.
+pl.wmsdev.usos4j.api.photos.UsosPhotosAPI#photo(java.lang.Boolean) The returned String was a corrupted JPEG, now a File.
+pl.wmsdev.usos4j.api.photos.UsosPhotosAPI#photo(java.lang.String,java.lang.Boolean) The returned String was a corrupted JPEG, now a File.
+pl.wmsdev.usos4j.api.photos.UsosPhotosServerAPI#photo(java.lang.String) The returned String was a corrupted JPEG, now a File.
+pl.wmsdev.usos4j.api.photos.UsosPhotosServerAPI#photo(java.lang.String,java.lang.Boolean) The returned String was a corrupted JPEG, now a File.
