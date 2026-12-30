@@ -82,6 +82,18 @@ public class Usos {
         return new Usos(baseUrl, "", consumerKey, consumerSecret, false, Collections.emptySet());
     }
 
+    public static UsosServerAPI anonymous(String baseUrl) {
+        return anonymous(baseUrl, null);
+    }
+
+    public static UsosServerAPI anonymous(String baseUrl, UsosHttpConfig httpConfig) {
+        var api = new ScribeBasedUsosAPI(baseUrl, Collections.emptySet());
+        var service = new OAuth10aService(api, "anonymous", "anonymous", null, null, null,
+                httpConfig == null ? null : httpConfig.userAgent(), null,
+                httpConfig == null ? null : httpConfig.createClient());
+        return serverApi(service, baseUrl);
+    }
+
     @SneakyThrows
     public UsosRequestToken getRequestToken() {
         return UsosRequestToken.from(oAuthService.getRequestToken());
@@ -124,6 +136,10 @@ public class Usos {
     }
 
     public UsosServerAPI getServerApi() {
+        return serverApi(oAuthService, baseUrl);
+    }
+
+    private static UsosServerAPI serverApi(OAuth10aService oAuthService, String baseUrl) {
         var requestFactory = new ScribeOAuthRequestFactory(baseUrl);
         return new UsosServerAPI(new UsosApiSrvAPI(oAuthService, requestFactory),
                 new UsosApiRefAPI(oAuthService, requestFactory),

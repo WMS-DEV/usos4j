@@ -75,6 +75,17 @@ class UsosLocalHttpTest {
     }
 
     @Test
+    void sendsAnonymousRequestsUnsigned() {
+        var anonymous = Usos.anonymous("http://127.0.0.1:" + server.getAddress().getPort() + "/");
+        var term = anonymous.generic().request("services/terms/term",
+                Map.of("term_id", java.util.List.of("2026Z")), UsosTerm.class);
+        assertEquals("/services/terms/term", path.get());
+        assertEquals("term_id=2026Z", query.get());
+        assertEquals(LocalDate.of(2026, 10, 1), term.startDate());
+        assertNull(authorization.get());
+    }
+
+    @Test
     void signsUserRequestsAndPreservesFieldsAndDateParameters() throws IOException {
         response.set(UsosJsonFixtureTest.fixture("timetable.json"));
         var activities = usos.getUserApi(new UsosAccessToken("fixture-token", "fixture-token-secret"))

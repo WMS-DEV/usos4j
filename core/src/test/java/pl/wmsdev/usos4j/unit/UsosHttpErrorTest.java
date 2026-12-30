@@ -44,6 +44,21 @@ class UsosHttpErrorTest {
         }
     }
 
+    @Test
+    void exposesDetailsOfTheRefusal() throws IOException {
+        var body = """
+                {"message": "m", "error": "field_not_found", "reason": "r", "param_name": "p",
+                 "field_name": "nope", "method_name": "services/courses/course"}""";
+        try (var service = service(400, body)) {
+            var failure = assertThrows(UsosHttpException.class, new TestClient(service, factory)::raw);
+            var error = failure.getErrorMessage();
+            assertEquals("r", error.reason());
+            assertEquals("p", error.paramName());
+            assertEquals("nope", error.fieldName());
+            assertEquals("services/courses/course", error.methodName());
+        }
+    }
+
     @ParameterizedTest
     @ValueSource(strings = {"", "<html>unavailable</html>", "not json", "[]", "null"})
     void preservesHttpFailureForNonUsosBodies(String body) throws IOException {
