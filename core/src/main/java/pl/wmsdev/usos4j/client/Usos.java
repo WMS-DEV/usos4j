@@ -107,6 +107,11 @@ public class Usos {
         return UsosAccessToken.from(oAuthService.getAccessToken(requestToken.toFrameworkToken(), verifier));
     }
 
+    @ModifiesData
+    public void revokeToken(UsosAccessToken accessToken) {
+        getUserApi(accessToken).generic().request("services/oauth/revoke_token", Object.class);
+    }
+
     public String getAuthorizationUrl(UsosRequestToken requestToken) {
         return oAuthService.getAuthorizationUrl(requestToken.toFrameworkToken());
     }

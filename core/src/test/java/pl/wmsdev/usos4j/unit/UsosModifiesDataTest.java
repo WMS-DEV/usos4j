@@ -29,6 +29,7 @@ class UsosModifiesDataTest {
         assertEquals(Set.of(
                 "Usos.getRequestToken",
                 "Usos.getAccessToken",
+                "Usos.revokeToken",
                 "UsosCardsAPI.makeMcardOrder",
                 "UsosCardsAPI.revokeMcard",
                 "UsosFeedbackAPI.reportDb",

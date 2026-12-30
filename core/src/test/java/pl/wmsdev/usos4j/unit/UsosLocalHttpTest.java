@@ -6,6 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import pl.wmsdev.usos4j.client.Usos;
 import pl.wmsdev.usos4j.model.auth.UsosAccessToken;
+import pl.wmsdev.usos4j.model.exceptions.UsosHttpException;
 import pl.wmsdev.usos4j.model.fac.UsosFacultiesResolveFacpatternParams;
 import pl.wmsdev.usos4j.model.terms.UsosTerm;
 import pl.wmsdev.usos4j.model.user.UsosUser;
@@ -37,6 +38,7 @@ class UsosLocalHttpTest {
     private final AtomicReference<String> authorization = new AtomicReference<>();
     private final AtomicReference<String> response = new AtomicReference<>();
     private final AtomicInteger requests = new AtomicInteger();
+    private final AtomicInteger status = new AtomicInteger(200);
 
     @BeforeEach
     void startServer() throws IOException {
@@ -49,7 +51,7 @@ class UsosLocalHttpTest {
             authorization.set(exchange.getRequestHeaders().getFirst("Authorization"));
             var body = response.get().getBytes(StandardCharsets.UTF_8);
             exchange.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
-            exchange.sendResponseHeaders(200, body.length);
+            exchange.sendResponseHeaders(status.get(), body.length);
             try (var output = exchange.getResponseBody()) {
                 output.write(body);
             }
@@ -142,12 +144,34 @@ class UsosLocalHttpTest {
     }
 
     @Test
+    void revokesAccessTokenWithRequestSignedByThatToken() {
+        response.set("{\"success\": true}");
+        usos.revokeToken(new UsosAccessToken("fixture-token", "fixture-token-secret"));
+        assertEquals("/services/oauth/revoke_token", path.get());
+        assertNull(query.get());
+        assertEquals(1, requests.get());
+        assertSigned(true);
+    }
+
+    @Test
+    void reportsFailedTokenRevocation() {
+        status.set(401);
+        response.set("{\"error\": \"invalid_token\", \"message\": \"Invalid token\"}");
+        var failure = assertThrows(UsosHttpException.class,
+                () -> usos.revokeToken(new UsosAccessToken("fixture-token", "fixture-token-secret")));
+        assertEquals(401, failure.getStatusCode());
+        assertEquals("invalid_token", failure.getErrorMessage().error());
+    }
+
+    @Test
     void rejectsMissingAccessTokenBeforeSendingRequest() {
         assertThrows(IllegalStateException.class, () -> usos.getUserApi(null).users().user());
+        assertThrows(IllegalStateException.class, () -> usos.revokeToken(null));
         assertEquals(0, requests.get());
     }
 
     private Map<String, String> parameters() {
+        if (query.get() == null) return Map.of();
         return Arrays.stream(query.get().split("&"))
                 .map(parameter -> parameter.split("=", 2))
                 .collect(Collectors.toMap(parts -> URLDecoder.decode(parts[0], StandardCharsets.UTF_8),
