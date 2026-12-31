@@ -16,6 +16,7 @@ public interface UsosGroupsServerAPI {
 
     UsosGroupsLecturer lecturer(UsosGroupsLecturerParams params);
 
+    @Deprecated
     UsosGroupsUser user(UsosGroupsUserParams params);
 
 }

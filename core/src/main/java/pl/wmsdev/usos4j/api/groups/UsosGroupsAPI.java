@@ -88,7 +88,7 @@ public class UsosGroupsAPI extends UsosUserAPIDefinition implements UsosGroupsSe
     @Override
     public UsosGroupsLecturer lecturer(UsosGroupsLecturerParams params) {
         return requestWithOptionalAccessToken(requestFactory.get("services/groups/lecturer", params,
-                        FieldSelector.fromRequest(UsosGroup.class).removeFields(tokenOnlyGroupFields())),
+                        FieldSelector.fromRequest(UsosGroup.class).removeFields("participants")),
                 UsosGroupsLecturer.class);
     }
 
