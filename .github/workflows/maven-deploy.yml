@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   api-compatibility:
-    if: github.ref == 'refs/heads/main' && !inputs.skip_api_compatibility
+    if: github.repository == 'WMS-DEV/usos4j' && github.ref == 'refs/heads/main' && !inputs.skip_api_compatibility
     uses: ./.github/workflows/release-api-compatibility.yml
     with:
       candidate-ref: ${{ inputs.commit || github.sha }}
@@ -32,7 +32,7 @@ jobs:
 
   build:
     needs: api-compatibility
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (needs.api-compatibility.result == 'success' || needs.api-compatibility.result == 'skipped') }}
+    if: ${{ !cancelled() && github.repository == 'WMS-DEV/usos4j' && github.ref == 'refs/heads/main' && (needs.api-compatibility.result == 'success' || needs.api-compatibility.result == 'skipped') }}
     runs-on: ${{ (github.event.pull_request.head.repo.fork && 'ubuntu-latest') || vars.RUNNER || 'ubuntu-latest' }}
 
     steps:

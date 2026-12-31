@@ -91,20 +91,11 @@ jobs:
           git commit -m "bump release version"
           git push origin HEAD:main
 
-      - name: Start release follow-up workflows
+      - name: Start the code sync
         if: ${{ !inputs.dry_run }}
         env:
           GH_TOKEN: ${{ github.token }}
-          PREVIOUS_RELEASE: ${{ steps.versions.outputs.previous }}
-        run: |
-          gh workflow run copybara.yml --repo "$GITHUB_REPOSITORY" --ref main
-          if [ "${{ steps.versions.outputs.bumped }}" = "true" ]; then
-            echo "Version ${{ steps.versions.outputs.new }} is already on main, not starting the deploy again. Run 'Deploy to Sonatype Central' by hand if it is still needed." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          gh workflow run maven-deploy.yml --repo "$GITHUB_REPOSITORY" --ref main \
-            -f commit="$(git rev-parse HEAD)" -f baseline_version="$PREVIOUS_RELEASE"
-          echo "Deploy to Sonatype Central started for $(git rev-parse --short HEAD). If it fails, run 'Deploy to Sonatype Central' again with commit=$(git rev-parse HEAD) and skip_api_compatibility=true." >> "$GITHUB_STEP_SUMMARY"
+        run: gh workflow run copybara.yml --repo "$GITHUB_REPOSITORY" --ref main
 
       - name: Wait for the code sync to the public repository
         id: sync
@@ -121,6 +112,20 @@ jobs:
             echo "Waiting for ${internal_sha} to be mirrored ($attempt/60)..."; sleep 15
           done
           echo "::error::Commit ${internal_sha} was not mirrored to ${PUBLIC_REPO} in 15 minutes"; exit 1
+
+      - name: Start the deploy in the public repository
+        if: ${{ !inputs.dry_run }}
+        env:
+          PREVIOUS_RELEASE: ${{ steps.versions.outputs.previous }}
+          PUBLIC_SHA: ${{ steps.sync.outputs.public_sha }}
+        run: |
+          if [ "${{ steps.versions.outputs.bumped }}" = "true" ]; then
+            echo "Version ${{ steps.versions.outputs.new }} is already on main, not starting the deploy again. Run 'Deploy to Sonatype Central' in ${PUBLIC_REPO} by hand if it is still needed." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gh workflow run maven-deploy.yml --repo "${PUBLIC_REPO}" --ref main \
+            -f commit="$PUBLIC_SHA" -f baseline_version="$PREVIOUS_RELEASE"
+          echo "Deploy to Sonatype Central started in ${PUBLIC_REPO} for ${PUBLIC_SHA:0:7}. If it fails, run it there again with commit=${PUBLIC_SHA} and skip_api_compatibility=true." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Generate release notes
         run: |
